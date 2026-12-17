@@ -318,6 +318,179 @@
     .animate-fade-up {
       animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+
+    /* ==================== 6. Triangle League Hub Styles ==================== */
+    .triangle-hub-wrapper {
+      position: relative;
+      width: min(92vw, 540px);
+      height: min(86vw, 490px, 60dvh);
+      max-height: 500px;
+      margin: 0 auto;
+      perspective: 1100px;
+      transform-style: preserve-3d;
+    }
+
+    /* Connecting Glowing Gold Triangle SVG */
+    .triangle-lines-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    @keyframes triangleLinePulse {
+      0%, 100% {
+        stroke-opacity: 0.38;
+        filter: drop-shadow(0 0 6px rgba(212, 175, 124, 0.35));
+      }
+      50% {
+        stroke-opacity: 0.85;
+        filter: drop-shadow(0 0 14px rgba(243, 223, 193, 0.72));
+      }
+    }
+
+    @keyframes triangleDashFlow {
+      to {
+        stroke-dashoffset: -120;
+      }
+    }
+
+    .tri-edge-base {
+      fill: none;
+      stroke: #D4AF7C;
+      stroke-width: 1.5;
+      animation: triangleLinePulse 3.6s ease-in-out infinite;
+    }
+
+    .tri-edge-shimmer {
+      fill: none;
+      stroke: #F3DFC1;
+      stroke-width: 1.8;
+      stroke-dasharray: 18 102;
+      stroke-linecap: round;
+      opacity: 0.85;
+      animation: triangleDashFlow 4.2s linear infinite;
+    }
+
+    /* Center Focal BK Watermark Emblem */
+    @keyframes centerWatermarkPulse {
+      0%, 100% {
+        transform: translate(-50%, -44%) scale(0.96);
+        opacity: 0.14;
+        filter: drop-shadow(0 0 14px rgba(212, 175, 124, 0.25));
+      }
+      50% {
+        transform: translate(-50%, -44%) scale(1.04);
+        opacity: 0.26;
+        filter: drop-shadow(0 0 26px rgba(243, 223, 193, 0.45));
+      }
+    }
+
+    .triangle-center-emblem {
+      position: absolute;
+      left: 50%;
+      top: 58%;
+      width: clamp(82px, 22vw, 132px);
+      height: clamp(82px, 22vw, 132px);
+      pointer-events: none;
+      z-index: 2;
+      animation: centerWatermarkPulse 4.4s ease-in-out infinite;
+    }
+
+    /* Vertex Floating Animations (out-of-phase 3D tilt) */
+    @keyframes nodeFloatTop {
+      0%, 100% {
+        transform: translate(-50%, -50%) translateY(0px) perspective(900px) rotateX(4deg) rotateY(-4deg);
+      }
+      50% {
+        transform: translate(-50%, -50%) translateY(-8px) perspective(900px) rotateX(-3deg) rotateY(4deg);
+      }
+    }
+
+    @keyframes nodeFloatLeft {
+      0%, 100% {
+        transform: translate(-50%, -50%) translateY(0px) perspective(900px) rotateX(-3deg) rotateY(5deg);
+      }
+      50% {
+        transform: translate(-50%, -50%) translateY(-7px) perspective(900px) rotateX(4deg) rotateY(-4deg);
+      }
+    }
+
+    @keyframes nodeFloatRight {
+      0%, 100% {
+        transform: translate(-50%, -50%) translateY(0px) perspective(900px) rotateX(3deg) rotateY(5deg);
+      }
+      50% {
+        transform: translate(-50%, -50%) translateY(-9px) perspective(900px) rotateX(-4deg) rotateY(-5deg);
+      }
+    }
+
+    .league-node {
+      position: absolute;
+      z-index: 10;
+      width: clamp(118px, 31vw, 178px);
+      padding: clamp(12px, 2.8vw, 18px) clamp(10px, 2.2vw, 16px);
+      border-radius: 1.25rem;
+      background: linear-gradient(145deg, rgba(23, 25, 32, 0.92) 0%, rgba(10, 11, 14, 0.96) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(212, 175, 124, 0.55);
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.85),
+        0 0 22px rgba(212, 175, 124, 0.22),
+        inset 0 1px 0 rgba(243, 223, 193, 0.28);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .league-node:hover,
+    .league-node:focus-visible {
+      outline: none;
+      border-color: #F3DFC1;
+      background: linear-gradient(145deg, rgba(35, 31, 24, 0.95) 0%, rgba(13, 14, 18, 0.98) 100%);
+      box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.9),
+        0 0 34px rgba(212, 175, 124, 0.55),
+        inset 0 1px 0 rgba(255, 251, 235, 0.5);
+    }
+
+    .league-node-top {
+      left: 50%;
+      top: 17%;
+      animation: nodeFloatTop 4.6s ease-in-out infinite;
+    }
+
+    .league-node-left {
+      left: 20%;
+      top: 79%;
+      animation: nodeFloatLeft 5.1s ease-in-out infinite;
+    }
+
+    .league-node-right {
+      left: 80%;
+      top: 79%;
+      animation: nodeFloatRight 4.8s ease-in-out infinite;
+    }
+
+    /* League Modal Animation */
+    @keyframes modalPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .league-modal-card {
+      animation: modalPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
   </style>
 </head>
 <body id="mainBody" class="font-sans lock-scroll flex flex-col min-h-[100dvh]">
@@ -397,72 +570,241 @@
         class="inline-flex items-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-bk-card hover:bg-bk-elevated border border-bk-graphite hover:border-bk-gold/60 text-xs sm:text-sm font-bold text-bk-gold transition active:scale-95 shrink-0 cursor-pointer"
       >
         <span>↻</span>
-        <span>인트로 다시 보기</span>
+        <span>인트로 다시보기</span>
       </button>
     </div>
   </header>
 
-  <!-- ==================== 3. MAIN DASHBOARD CONTENT ==================== -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-16 flex flex-col items-center justify-center">
-    <section class="w-full max-w-2xl bg-bk-card border border-bk-graphite/80 rounded-3xl p-7 sm:p-12 text-center gold-border-glow animate-fade-up space-y-6">
-      
-      <!-- 중앙 공식 로고 -->
-      <div class="w-28 h-28 sm:w-40 sm:h-40 mx-auto flex items-center justify-center bg-transparent border-0 p-0">
-        <img
-          id="dashboardLogoImg"
-          src="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png?v=3"
-          alt="BLACKKNIGHTS 공식 엠블럼"
-          class="bk-logo-clean"
-          onerror="this.onerror=null; this.src='./logo.png';"
-        />
+  <!-- ==================== 3. MAIN DASHBOARD: TRIANGLE LEAGUE HUB ==================== -->
+  <main class="relative flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col items-center justify-center overflow-hidden">
+    <!-- 대시보드 배경 상승 골드 파티클 레이어 -->
+    <div id="hubEmberLayer" class="absolute inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true"></div>
+    <!-- 중앙 은은한 샴페인 골드 후광 -->
+    <div class="ambient-gold-glow" style="opacity: 0.65;" aria-hidden="true"></div>
+
+    <div class="relative z-10 w-full flex flex-col items-center justify-center gap-5 sm:gap-7 animate-fade-up">
+      <!-- 상단 간결 안내 타이틀 -->
+      <div class="text-center space-y-1.5">
+        <p class="text-[10px] sm:text-xs font-display font-black tracking-[0.28em] text-bk-gold uppercase">
+          Official League Hub
+        </p>
+        <h2 class="text-lg sm:text-2xl font-black text-white tracking-tight">
+          참가 중인 리그를 선택하세요
+        </h2>
       </div>
 
-      <!-- 팀명 및 공식 슬로건 -->
-      <div class="space-y-3">
-        <p class="text-[11px] sm:text-xs font-display font-black tracking-[0.28em] text-bk-gold uppercase">
-          Official Team Dashboard
-        </p>
-        <h2 class="font-stadium text-3xl sm:text-5xl tracking-wider gold-gradient-text leading-tight">
-          BLACKKNIGHTS
-        </h2>
-        <p class="text-xs sm:text-sm font-display font-bold tracking-[0.18em] text-white/90 pt-1 break-keep">
+      <!-- 반응형 정삼각형 리그 허브 -->
+      <div class="triangle-hub-wrapper" aria-label="블랙나이츠 3개 리그 삼각형 허브">
+        <!-- 3개 꼭짓점을 잇는 샴페인 골드 발광 삼각형 SVG -->
+        <svg class="triangle-lines-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="bkTriGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F3DFC1" />
+              <stop offset="50%" stop-color="#D4AF7C" />
+              <stop offset="100%" stop-color="#9E7B4F" />
+            </linearGradient>
+          </defs>
+          <!-- 기본 연결선 -->
+          <polygon points="50,17 20,79 80,79" class="tri-edge-base" stroke="url(#bkTriGrad)" />
+          <!-- 흐르는 하이라이트 쉬머 선 -->
+          <polygon points="50,17 20,79 80,79" class="tri-edge-shimmer" />
+        </svg>
+
+        <!-- 삼각형 정중앙 은은한 BK 엠블럼 워터마크 -->
+        <div class="triangle-center-emblem" aria-hidden="true">
+          <img
+            src="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png?v=3"
+            alt=""
+            class="w-full h-full object-contain"
+            onerror="this.onerror=null; this.src='./logo.png';"
+          />
+        </div>
+
+        <!-- 꼭짓점 1 (상단): 비어리그 -->
+        <button
+          type="button"
+          onclick="openLeagueModal('beer')"
+          class="league-node league-node-top group active:scale-95"
+          aria-label="비어리그 상세 보기"
+        >
+          <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-bk-gold/15 border border-bk-gold/45 text-[9px] sm:text-[10px] font-display font-black tracking-[0.14em] text-bk-goldLight">
+            KIBL
+          </span>
+          <div class="text-sm sm:text-lg font-black text-white group-hover:text-bk-goldLight transition mt-1.5 tracking-tight">
+            비어리그
+          </div>
+          <div class="text-[9px] sm:text-[11px] font-display font-semibold text-slate-400 tracking-[0.06em] mt-0.5 truncate">
+            12TH BEER LEAGUE
+          </div>
+        </button>
+
+        <!-- 꼭짓점 2 (좌하단): 목동리그 -->
+        <button
+          type="button"
+          onclick="openLeagueModal('mokdong')"
+          class="league-node league-node-left group active:scale-95"
+          aria-label="목동리그 상세 보기"
+        >
+          <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-bk-gold/15 border border-bk-gold/45 text-[9px] sm:text-[10px] font-display font-black tracking-[0.14em] text-bk-goldLight">
+            MOKDONG
+          </span>
+          <div class="text-sm sm:text-lg font-black text-white group-hover:text-bk-goldLight transition mt-1.5 tracking-tight">
+            목동리그
+          </div>
+          <div class="text-[9px] sm:text-[11px] font-display font-semibold text-slate-400 tracking-[0.06em] mt-0.5 truncate">
+            MOKDONG LEAGUE
+          </div>
+        </button>
+
+        <!-- 꼭짓점 3 (우하단): KAHL -->
+        <button
+          type="button"
+          onclick="openLeagueModal('kahl')"
+          class="league-node league-node-right group active:scale-95"
+          aria-label="KAHL 상세 보기"
+        >
+          <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-bk-gold/15 border border-bk-gold/45 text-[9px] sm:text-[10px] font-display font-black tracking-[0.14em] text-bk-goldLight">
+            KAHL
+          </span>
+          <div class="text-sm sm:text-lg font-black text-white group-hover:text-bk-goldLight transition mt-1.5 tracking-tight">
+            KAHL
+          </div>
+          <div class="text-[9px] sm:text-[11px] font-display font-semibold text-slate-400 tracking-[0.06em] mt-0.5 truncate">
+            KAHL LEAGUE
+          </div>
+        </button>
+      </div>
+
+      <!-- 삼각형 허브 하단 공식 슬로건 -->
+      <div class="text-center pt-1 px-2">
+        <div class="w-16 h-px bg-gradient-to-r from-transparent via-bk-gold/60 to-transparent mx-auto mb-3"></div>
+        <p class="font-display font-bold text-[11px] sm:text-xs tracking-[0.22em] text-bk-gold/90 break-keep">
           STRENGTH IN INSTINCT. GREATNESS IN DISCIPLINE.
         </p>
       </div>
-
-      <!-- 골드 구분선 -->
-      <div class="w-20 h-px bg-gradient-to-r from-transparent via-bk-gold/70 to-transparent mx-auto"></div>
-
-      <!-- 안내 문구 -->
-      <p class="text-xs sm:text-sm text-slate-400 leading-relaxed break-keep">
-        블랙나이츠 아이스하키 클럽 공식 대시보드입니다.<br />
-        아래 버튼을 눌러 팬서 돌출 인트로 효과를 다시 확인하실 수 있습니다.
-      </p>
-
-      <!-- 인트로 다시 보기 버튼 -->
-      <div class="pt-2">
-        <button
-          type="button"
-          onclick="replayIntro()"
-          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-bk-gold hover:bg-bk-goldLight text-black font-black text-sm transition active:scale-95 shadow-lg shadow-bk-gold/20 cursor-pointer"
-        >
-          <span>↻</span>
-          <span>인트로 다시 보기</span>
-        </button>
-      </div>
-    </section>
+    </div>
   </main>
 
+  <!-- ==================== 3-1. LEAGUE DETAIL OVERLAY MODAL ==================== -->
+  <div
+    id="leagueModal"
+    onclick="if(event.target === this) closeLeagueModal();"
+    class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="leagueModalTitle"
+  >
+    <div class="league-modal-card w-full max-w-md bg-bk-card border border-bk-gold/55 rounded-3xl p-5 sm:p-6 shadow-2xl gold-border-glow space-y-4">
+      <!-- 모달 헤더 -->
+      <div class="flex items-start justify-between gap-3 border-b border-bk-graphite/80 pb-3.5">
+        <div class="min-w-0">
+          <span
+            id="leagueModalBadge"
+            class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-bk-gold/15 border border-bk-gold/45 text-[10px] font-display font-black tracking-[0.14em] text-bk-goldLight"
+          >
+            KIBL
+          </span>
+          <h3 id="leagueModalTitle" class="text-xl font-black text-white mt-1.5">
+            비어리그 · 준비 중
+          </h3>
+          <p id="leagueModalSubtitle" class="text-xs text-slate-400 mt-0.5">
+            12TH BEER LEAGUE
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="closeLeagueModal()"
+          aria-label="창 닫기"
+          class="w-9 h-9 rounded-full bg-bk-elevated hover:bg-bk-graphite text-slate-300 hover:text-white flex items-center justify-center transition shrink-0 cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- 탭 플레이스홀더 (순위표 / 일정·결과 / 개인기록) -->
+      <div class="grid grid-cols-3 gap-1.5 bg-black/60 border border-bk-graphite/80 p-1.5 rounded-2xl">
+        <button
+          type="button"
+          data-ltab="standings"
+          onclick="switchLeagueTab('standings')"
+          class="league-tab-btn py-2 rounded-xl text-xs font-extrabold transition cursor-pointer"
+        >
+          순위표
+        </button>
+        <button
+          type="button"
+          data-ltab="schedule"
+          onclick="switchLeagueTab('schedule')"
+          class="league-tab-btn py-2 rounded-xl text-xs font-extrabold transition cursor-pointer"
+        >
+          일정·결과
+        </button>
+        <button
+          type="button"
+          data-ltab="stats"
+          onclick="switchLeagueTab('stats')"
+          class="league-tab-btn py-2 rounded-xl text-xs font-extrabold transition cursor-pointer"
+        >
+          개인기록
+        </button>
+      </div>
+
+      <!-- 탭 콘텐츠 안내 영역 -->
+      <div id="leagueModalBody" class="bg-black/50 border border-dashed border-bk-graphite rounded-2xl p-6 text-center space-y-2">
+        <div class="text-2xl">🏒</div>
+        <p id="leagueTabStatusText" class="text-sm font-bold text-white">순위표 데이터 준비 중입니다.</p>
+        <p class="text-xs text-slate-400 leading-relaxed break-keep">
+          다음 단계에서 해당 리그의 공식 일정, 순위표 및 선수 개인기록이 이곳에 연동됩니다.
+        </p>
+      </div>
+
+      <!-- 닫기 버튼 -->
+      <button
+        type="button"
+        onclick="closeLeagueModal()"
+        class="w-full py-3 rounded-2xl bg-bk-gold hover:bg-bk-goldLight text-black font-black text-sm transition active:scale-95 cursor-pointer"
+      >
+        닫기
+      </button>
+    </div>
+  </div>
+
   <!-- ==================== 4. FOOTER ==================== -->
-  <footer class="safe-footer border-t border-bk-graphite/50 pt-6 text-center text-xs text-slate-500 px-4">
-    <p class="font-display font-bold text-bk-gold tracking-[0.2em]">STRENGTH IN INSTINCT. GREATNESS IN DISCIPLINE.</p>
-    <p class="mt-1.5 text-slate-400">BLACKKNIGHTS ICE HOCKEY CLUB</p>
+  <footer class="safe-footer border-t border-bk-graphite/50 pt-5 text-center text-xs text-slate-500 px-4">
+    <p class="text-slate-400 font-display font-semibold tracking-[0.12em]">BLACKKNIGHTS ICE HOCKEY CLUB</p>
   </footer>
 
   <!-- ==================== SCRIPT ==================== -->
   <script>
     let isIntroTransitioning = false;
     let emberIntervalTimer = null;
+    let hubEmberIntervalTimer = null;
+    let activeLeagueKey = 'beer';
+    let activeLeagueTab = 'standings';
+
+    const LEAGUE_INFO_MAP = {
+      beer: {
+        badge: 'KIBL',
+        title: '비어리그 · 준비 중',
+        subtitle: '12TH BEER LEAGUE'
+      },
+      mokdong: {
+        badge: 'MOKDONG',
+        title: '목동리그 · 준비 중',
+        subtitle: 'MOKDONG LEAGUE'
+      },
+      kahl: {
+        badge: 'KAHL',
+        title: 'KAHL · 준비 중',
+        subtitle: 'KAHL LEAGUE'
+      }
+    };
+
+    const LEAGUE_TAB_LABEL_MAP = {
+      standings: '순위표',
+      schedule: '일정·결과',
+      stats: '개인기록'
+    };
 
     /**
      * 배경에 작은 샴페인 골드(#D4AF7C) 불씨 파티클을 생성해 천천히 상승시킵니다.
@@ -472,22 +814,38 @@
       const layer = document.getElementById('introEmberLayer');
       if (!overlay || !layer || overlay.classList.contains('intro-hidden') || isIntroTransitioning) return;
 
+      createSingleEmber(layer, 24, 52, 48, 32, 2.0, 1.5);
+    }
+
+    /**
+     * 대시보드 삼각형 허브 배경에 은은한 골드 파티클을 생성합니다.
+     */
+    function spawnHubEmberParticle() {
+      const overlay = document.getElementById('introSplashOverlay');
+      const layer = document.getElementById('hubEmberLayer');
+      if (!layer) return;
+      if (overlay && !overlay.classList.contains('intro-hidden')) return;
+
+      createSingleEmber(layer, 12, 76, 55, 35, 2.6, 1.8);
+    }
+
+    function createSingleEmber(layer, xMin, xSpan, yMin, ySpan, durBase, durSpan) {
       const dot = document.createElement('span');
       const isWhite = Math.random() < 0.2;
       dot.className = `ember-particle ${isWhite ? 'ember-white' : 'ember-gold'}`;
 
-      const size = isWhite ? (1.8 + Math.random() * 2) : (2.2 + Math.random() * 3.2);
+      const size = isWhite ? (1.6 + Math.random() * 1.8) : (2.0 + Math.random() * 2.8);
       dot.style.width = `${size}px`;
       dot.style.height = `${size}px`;
 
-      const startX = 24 + Math.random() * 52;
-      const startY = 48 + Math.random() * 32;
+      const startX = xMin + Math.random() * xSpan;
+      const startY = yMin + Math.random() * ySpan;
       dot.style.left = `${startX}%`;
       dot.style.top = `${startY}%`;
 
       const driftX = (Math.random() - 0.5) * 56;
       const driftY = -(90 + Math.random() * 150);
-      const duration = 2.0 + Math.random() * 1.5;
+      const duration = durBase + Math.random() * durSpan;
 
       dot.style.setProperty('--ex', `${driftX.toFixed(1)}px`);
       dot.style.setProperty('--ey', `${driftY.toFixed(1)}px`);
@@ -512,6 +870,71 @@
       }
       const layer = document.getElementById('introEmberLayer');
       if (layer) layer.innerHTML = '';
+    }
+
+    function startHubEmberParticles() {
+      stopHubEmberParticles();
+      for (let i = 0; i < 5; i++) {
+        setTimeout(spawnHubEmberParticle, i * 240);
+      }
+      hubEmberIntervalTimer = setInterval(spawnHubEmberParticle, 480);
+    }
+
+    function stopHubEmberParticles() {
+      if (hubEmberIntervalTimer) {
+        clearInterval(hubEmberIntervalTimer);
+        hubEmberIntervalTimer = null;
+      }
+      const layer = document.getElementById('hubEmberLayer');
+      if (layer) layer.innerHTML = '';
+    }
+
+    /**
+     * 리그 노드 클릭 시 해당 리그 상세 모달을 엽니다.
+     */
+    function openLeagueModal(leagueKey) {
+      const info = LEAGUE_INFO_MAP[leagueKey];
+      if (!info) return;
+      activeLeagueKey = leagueKey;
+
+      document.getElementById('leagueModalBadge').textContent = info.badge;
+      document.getElementById('leagueModalTitle').textContent = info.title;
+      document.getElementById('leagueModalSubtitle').textContent = info.subtitle;
+
+      switchLeagueTab('standings');
+
+      const modal = document.getElementById('leagueModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeLeagueModal() {
+      const modal = document.getElementById('leagueModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchLeagueTab(tabKey) {
+      activeLeagueTab = tabKey;
+      const tabLabel = LEAGUE_TAB_LABEL_MAP[tabKey] || '순위표';
+      const statusText = document.getElementById('leagueTabStatusText');
+      if (statusText) {
+        const leagueInfo = LEAGUE_INFO_MAP[activeLeagueKey];
+        const shortName = leagueInfo ? leagueInfo.title.replace(' · 준비 중', '') : '';
+        statusText.textContent = `${shortName} ${tabLabel} 데이터 준비 중입니다.`;
+      }
+
+      document.querySelectorAll('.league-tab-btn').forEach(btn => {
+        const isActive = btn.dataset.ltab === tabKey;
+        btn.className = `league-tab-btn py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+          isActive
+            ? 'bg-bk-gold text-black shadow-sm'
+            : 'text-slate-400 hover:text-white'
+        }`;
+      });
     }
 
     /**
@@ -555,6 +978,7 @@
         setTimeout(() => {
           overlay.classList.add('intro-hidden');
           if (body) body.classList.remove('lock-scroll');
+          startHubEmberParticles();
         }, 760);
 
         setTimeout(() => {
@@ -567,6 +991,7 @@
       } else {
         overlay.classList.add('intro-hidden');
         if (body) body.classList.remove('lock-scroll');
+        startHubEmberParticles();
         setTimeout(() => {
           overlay.style.display = 'none';
           isIntroTransitioning = false;
@@ -585,6 +1010,8 @@
 
       if (!overlay) return;
       isIntroTransitioning = false;
+      closeLeagueModal();
+      stopHubEmberParticles();
 
       if (body) body.classList.add('lock-scroll');
       overlay.classList.remove('intro-warping');
