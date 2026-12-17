@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-title" content="BLACKKNIGHTS" />
   <meta name="application-name" content="BLACKKNIGHTS" />
   <meta name="theme-color" content="#000000" />
-  <link rel="icon" type="image/png" href="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png" />
-  <link rel="apple-touch-icon" href="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png" />
+  <link rel="icon" type="image/png" href="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png?v=3" />
+  <link rel="apple-touch-icon" href="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png?v=3" />
   <title>BLACKKNIGHTS ICE HOCKEY CLUB</title>
 
   <!-- Tailwind CSS CDN -->
@@ -86,15 +86,12 @@
       box-shadow: 0 0 32px rgba(212, 175, 124, 0.14);
     }
 
-    /* Official Cutout Logo Styling */
+    /* Official Clean Cutout Logo Styling (No mix-blend-mode, no borders) */
     .bk-logo-clean {
       object-fit: contain;
       background: transparent !important;
       border: 0 !important;
-      mix-blend-mode: lighten;
-      -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 78%, transparent 100%);
-      mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 78%, transparent 100%);
-      filter: drop-shadow(0 10px 26px rgba(212, 175, 124, 0.28));
+      filter: drop-shadow(0 14px 28px rgba(212, 175, 124, 0.35));
     }
 
     /* ==================== 1. Fullscreen Intro Splash Overlay ==================== */
@@ -125,13 +122,13 @@
 
     .ambient-gold-glow {
       position: absolute;
-      top: 42%;
+      top: 44%;
       left: 50%;
       width: min(86vw, 440px);
       height: min(86vw, 440px);
       transform: translate(-50%, -50%);
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(212, 175, 124, 0.14) 0%, rgba(212, 175, 124, 0.03) 48%, transparent 74%);
+      background: radial-gradient(circle, rgba(212, 175, 124, 0.16) 0%, rgba(212, 175, 124, 0.04) 48%, transparent 74%);
       filter: blur(36px);
       pointer-events: none;
       z-index: 0;
@@ -141,11 +138,11 @@
     @keyframes introLogoFloat {
       0%, 100% {
         transform: translateY(0px) perspective(900px) rotateY(-5deg) rotateZ(-0.8deg) scale(1);
-        filter: drop-shadow(0 22px 42px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 24px rgba(212, 175, 124, 0.28));
+        filter: drop-shadow(0 20px 38px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 24px rgba(212, 175, 124, 0.32));
       }
       50% {
         transform: translateY(-16px) perspective(900px) rotateY(6deg) rotateZ(1deg) scale(1.035);
-        filter: drop-shadow(0 36px 56px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 38px rgba(243, 223, 193, 0.48));
+        filter: drop-shadow(0 34px 52px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 38px rgba(243, 223, 193, 0.52));
       }
     }
 
@@ -204,98 +201,7 @@
       animation: headerLogoCatchPulse 0.52s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* ==================== 4. Metallic Champagne Gold Hex Badge ==================== */
-    @keyframes goldBadgeShimmer {
-      0% { transform: translateX(-160%) skewX(-24deg); }
-      45%, 100% { transform: translateX(320%) skewX(-24deg); }
-    }
-
-    @keyframes goldBadgeFloat {
-      0%, 100% {
-        transform: perspective(420px) rotateY(-4deg) translateY(0px);
-        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 8px rgba(212, 175, 124, 0.35));
-      }
-      50% {
-        transform: perspective(420px) rotateY(4deg) translateY(-2px);
-        filter: drop-shadow(0 7px 15px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 15px rgba(243, 223, 193, 0.6));
-      }
-    }
-
-    @keyframes goldBadgeSparkle {
-      0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
-      50% { transform: scale(1) rotate(90deg); opacity: 1; }
-    }
-
-    .gold-hex-badge-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      animation: goldBadgeFloat 3.4s ease-in-out infinite;
-    }
-
-    .gold-hex-badge-wrap .gold-hex-shimmer-mask::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 34%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent);
-      animation: goldBadgeShimmer 3.4s ease-in-out infinite;
-    }
-
-    .gold-hex-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      overflow: visible;
-    }
-
-    .gold-hex-shimmer-mask {
-      position: absolute;
-      inset: 1.5px;
-      overflow: hidden;
-      clip-path: polygon(9px 0%, calc(100% - 9px) 0%, 100% 50%, calc(100% - 9px) 100%, 9px 100%, 0% 50%);
-      pointer-events: none;
-    }
-
-    .gold-hex-sparkle-dot {
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      background: radial-gradient(circle, #FFFFFF 0%, #F3DFC1 55%, transparent 78%);
-      border-radius: 9999px;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .gold-hex-sparkle-1 {
-      top: 2px;
-      left: 18px;
-      animation: goldBadgeSparkle 2.5s ease-in-out infinite;
-    }
-
-    .gold-hex-sparkle-2 {
-      bottom: 2px;
-      right: 18px;
-      animation: goldBadgeSparkle 2.5s ease-in-out 1.25s infinite;
-    }
-
-    .gold-hex-label {
-      position: relative;
-      z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1;
-      color: #211705;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
-    }
-
-    /* ==================== 5. Blinking CTA Prompt ==================== */
+    /* ==================== 4. Blinking CTA Prompt ==================== */
     @keyframes introCtaBlink {
       0%, 100% {
         opacity: 1;
@@ -313,7 +219,7 @@
       animation: introCtaBlink 1.25s ease-in-out infinite;
     }
 
-    /* ==================== 6. Rising Gold Spark Particles ==================== */
+    /* ==================== 5. Rising Gold Spark Particles ==================== */
     @keyframes emberRise {
       0% { transform: translate(0, 0) scale(0.35); opacity: 0; }
       20% { opacity: 0.92; }
@@ -359,7 +265,7 @@
     <!-- Rising Gold Spark Particles Layer -->
     <div id="introEmberLayer" class="absolute inset-0 pointer-events-none overflow-hidden z-[1]" aria-hidden="true"></div>
 
-    <!-- Centered Interactive Stack -->
+    <!-- Centered Interactive Stack (Badge removed per request) -->
     <div class="relative z-10 flex flex-col items-center text-center max-w-md w-full px-4">
       
       <!-- Floating 3D Logo Button -->
@@ -371,52 +277,12 @@
         class="intro-logo-btn group flex items-center justify-center w-72 h-64 sm:w-96 sm:h-80 p-0 bg-transparent border-0 focus:outline-none cursor-pointer transition-transform active:scale-95"
       >
         <img
-          src="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png"
+          id="introSplashLogoImg"
+          src="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png?v=3"
           alt="BLACKKNIGHTS Official Logo"
           class="w-full h-full bk-logo-clean group-hover:scale-105 transition-transform duration-300"
-          onerror="handleLogoFallback(this)"
+          onerror="this.onerror=null; this.src='./logo.png';"
         />
-      </button>
-
-      <!-- Metallic Champagne Gold Hexagonal Badge -->
-      <button
-        type="button"
-        id="introSplashBadge"
-        onclick="event.stopPropagation(); enterDashboard();"
-        class="mt-5 sm:mt-6 transition-opacity duration-200 bg-transparent border-0 focus:outline-none cursor-pointer"
-        aria-label="BLACKKNIGHTS · EST. 2024"
-      >
-        <div class="gold-hex-badge-wrap h-[28px] sm:h-[30px] px-[20px] sm:px-[24px]">
-          <svg class="gold-hex-svg" viewBox="0 0 228 28" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="bkGoldRimIntro" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#F3DFC1" />
-                <stop offset="52%" stop-color="#D4AF7C" />
-                <stop offset="100%" stop-color="#7A5B32" />
-              </linearGradient>
-              <linearGradient id="bkGoldBodyIntro" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#EBD3B0" />
-                <stop offset="48%" stop-color="#D4AF7C" />
-                <stop offset="52%" stop-color="#9E7B4F" />
-                <stop offset="100%" stop-color="#DFC49C" />
-              </linearGradient>
-            </defs>
-            <polygon
-              points="9,1.8 219,1.8 226.2,14 219,26.2 9,26.2 1.8,14"
-              fill="url(#bkGoldBodyIntro)"
-              stroke="url(#bkGoldRimIntro)"
-              stroke-width="2.8"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <span class="gold-hex-shimmer-mask"></span>
-          <span class="gold-hex-sparkle-dot gold-hex-sparkle-1"></span>
-          <span class="gold-hex-sparkle-dot gold-hex-sparkle-2"></span>
-          <span class="gold-hex-label gap-1.5 font-display font-black text-[11px] sm:text-[12px] tracking-[0.11em] whitespace-nowrap">
-            <span>🏒</span>
-            <span>BLACKKNIGHTS · EST. 2024</span>
-          </span>
-        </div>
       </button>
 
       <!-- Blinking CTA Prompt -->
@@ -438,18 +304,16 @@
       <div class="flex items-center gap-3 cursor-pointer group" onclick="replayIntro()" title="클릭 시 첫 화면 다시 보기">
         <div id="headerLogoBox" class="w-11 h-11 sm:w-14 sm:h-14 flex items-center justify-center shrink-0 bg-transparent border-0 p-0">
           <img
-            src="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png"
+            id="headerLogoImg"
+            src="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png?v=3"
             alt="BLACKKNIGHTS 로고"
             class="w-full h-full bk-logo-clean group-hover:scale-105 transition"
-            onerror="handleLogoFallback(this)"
+            onerror="this.onerror=null; this.src='./logo.png';"
           />
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="font-stadium text-lg sm:text-2xl tracking-wider text-white leading-none">BLACKKNIGHTS</h1>
-            <span class="hidden sm:inline-block text-[10px] font-display font-black px-2 py-0.5 rounded bg-bk-gold/15 text-bk-gold border border-bk-gold/35">
-              EST. 2024
-            </span>
           </div>
           <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5 truncate">ICE HOCKEY CLUB</p>
         </div>
@@ -474,10 +338,11 @@
       <!-- Center Brand Logo -->
       <div class="w-32 h-28 sm:w-44 sm:h-36 mx-auto flex items-center justify-center bg-transparent border-0 p-0">
         <img
-          src="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png"
+          id="dashboardLogoImg"
+          src="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png?v=3"
           alt="BLACKKNIGHTS 공식 엠블럼"
           class="w-full h-full bk-logo-clean"
-          onerror="handleLogoFallback(this)"
+          onerror="this.onerror=null; this.src='./logo.png';"
         />
       </div>
 
@@ -530,31 +395,11 @@
   <!-- ==================== 4. FOOTER ==================== -->
   <footer class="safe-footer border-t border-bk-graphite/50 pt-6 text-center text-xs text-slate-500 px-4">
     <p class="font-display font-bold text-bk-gold tracking-[0.2em]">STRENGTH IN INSTINCT. GREATNESS IN DISCIPLINE.</p>
-    <p class="mt-1.5 text-slate-400">BLACKKNIGHTS AMATEUR ICE HOCKEY CLUB · EST. 2024</p>
+    <p class="mt-1.5 text-slate-400">BLACKKNIGHTS AMATEUR ICE HOCKEY CLUB</p>
   </footer>
 
   <!-- ==================== SCRIPT ==================== -->
   <script>
-    const LOGO_FALLBACK_LIST = [
-      './logo.png',
-      './logo.jpg',
-      './7746.png'
-    ];
-
-    /**
-     * Cycles through local fallback logo paths if the GitHub Pages URL fails to load.
-     */
-    function handleLogoFallback(imgEl) {
-      const idx = Number(imgEl.dataset.fallbackIdx || '0');
-      if (idx < LOGO_FALLBACK_LIST.length) {
-        imgEl.dataset.fallbackIdx = String(idx + 1);
-        imgEl.src = LOGO_FALLBACK_LIST[idx];
-      } else {
-        // Prevent infinite error loops if none of the local fallbacks exist
-        imgEl.onerror = null;
-      }
-    }
-
     let isIntroTransitioning = false;
     let emberIntervalTimer = null;
 
@@ -614,7 +459,6 @@
     function enterDashboard() {
       const overlay = document.getElementById('introSplashOverlay');
       const logoBtn = document.getElementById('introSplashLogoBtn');
-      const badgeEl = document.getElementById('introSplashBadge');
       const ctaEl = document.getElementById('introSplashCta');
       const headerLogoBox = document.getElementById('headerLogoBox');
       const body = document.getElementById('mainBody');
@@ -636,7 +480,6 @@
         logoBtn.style.setProperty('--warp-sx', sx.toFixed(3));
         logoBtn.style.setProperty('--warp-sy', sy.toFixed(3));
 
-        if (badgeEl) badgeEl.style.opacity = '0';
         if (ctaEl) ctaEl.style.opacity = '0';
 
         overlay.classList.add('intro-warping');
@@ -657,7 +500,6 @@
           overlay.style.display = 'none';
           overlay.classList.remove('intro-warping');
           logoBtn.classList.remove('intro-logo-warping');
-          if (badgeEl) badgeEl.style.opacity = '1';
           if (ctaEl) ctaEl.style.opacity = '1';
           isIntroTransitioning = false;
         }, 860);
@@ -677,7 +519,6 @@
     function replayIntro() {
       const overlay = document.getElementById('introSplashOverlay');
       const logoBtn = document.getElementById('introSplashLogoBtn');
-      const badgeEl = document.getElementById('introSplashBadge');
       const ctaEl = document.getElementById('introSplashCta');
       const body = document.getElementById('mainBody');
 
@@ -687,7 +528,6 @@
       if (body) body.classList.add('lock-scroll');
       overlay.classList.remove('intro-warping');
       if (logoBtn) logoBtn.classList.remove('intro-logo-warping');
-      if (badgeEl) badgeEl.style.opacity = '1';
       if (ctaEl) ctaEl.style.opacity = '1';
 
       overlay.style.display = 'flex';
