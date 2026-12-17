@@ -4,11 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="theme-color" content="#000000" />
-  <link rel="icon" type="image/png" href="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png?v=20261217" />
+  <link rel="icon" type="image/png" href="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png?v=3" />
   <title>BLACKKNIGHTS Official Ice Hockey Club</title>
 
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -39,10 +41,7 @@
   </script>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
@@ -54,583 +53,1150 @@
       overflow-x: hidden;
     }
 
-    body.lock-scroll {
-      overflow: hidden;
-      height: 100dvh;
+    .bk-logo-clean {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: transparent !important;
+      border: 0 !important;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 14px rgba(212, 175, 124, 0.34));
     }
 
-    #goldEmberCanvas {
-      position: fixed;
+    /* 천천히 깜빡이는 안내 문구 */
+    @keyframes slowBlinkText {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    .slow-blink-text {
+      animation: slowBlinkText 2.8s ease-in-out infinite;
+    }
+
+    /* 인트로 로고 화면 */
+    @keyframes introLogoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .intro-logo-float {
+      animation: introLogoFloat 3.4s ease-in-out infinite;
+    }
+    #introSplash {
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #introSplash.intro-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* 삼각형 허브 스테이지 */
+    .hub-stage {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 1 / 0.92;
+      margin: 0.5rem auto;
+    }
+    .hub-svg {
+      position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
+      overflow: visible;
       z-index: 1;
     }
+    .hub-ambient {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      width: 72%;
+      height: 72%;
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(212, 175, 124, 0.14) 0%, transparent 72%);
+      filter: blur(24px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hub-base-tri {
+      fill: none;
+      stroke: rgba(212, 175, 124, 0.25);
+      stroke-width: 0.8;
+      stroke-linejoin: round;
+    }
+    @keyframes hubBeamRace {
+      to { stroke-dashoffset: -198; }
+    }
+    .hub-beam {
+      fill: none;
+      stroke: #F3DFC1;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 26 172;
+      filter: drop-shadow(0 0 6px #FFFBEB) drop-shadow(0 0 12px rgba(212, 175, 124, 0.9));
+      animation: hubBeamRace 3.0s linear infinite;
+    }
 
-    #introSplashOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background-color: #000000;
+    @keyframes watermarkBreathe {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.18; }
+      50% { transform: translate(-50%, -50%) scale(1.04); opacity: 0.30; }
+    }
+    .hub-watermark {
+      position: absolute;
+      left: 50%;
+      top: 58%;
+      width: 30%;
+      height: 30%;
+      z-index: 2;
+      pointer-events: none;
+      animation: watermarkBreathe 4s ease-in-out infinite;
+    }
+
+    .hub-node {
+      position: absolute;
+      z-index: 5;
+      transform: translate(-50%, -50%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      gap: 0.45rem;
       cursor: pointer;
-      user-select: none;
-      opacity: 1;
-      transition: opacity 0.55s ease;
-    }
-
-    #introSplashOverlay.intro-hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .intro-logo-stage {
-      perspective: 900px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: clamp(190px, 46vw, 310px);
-      height: clamp(190px, 46vw, 310px);
-    }
-
-    @keyframes introFloat3D {
-      0%, 100% {
-        transform: translateY(0px) rotateX(4deg) rotateY(-6deg);
-      }
-      50% {
-        transform: translateY(-14px) rotateX(-4deg) rotateY(6deg);
-      }
-    }
-
-    .intro-logo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: transparent;
-      border: 0;
-      filter:
-        drop-shadow(0 18px 28px rgba(0, 0, 0, 0.95))
-        drop-shadow(0 0 28px rgba(212, 175, 124, 0.36));
-      animation: introFloat3D 4.2s ease-in-out infinite;
-    }
-
-    @keyframes introCtaPulse {
-      0%, 100% { opacity: 0.32; }
-      50% { opacity: 1; }
-    }
-
-    .intro-cta {
-      margin-top: 2.25rem;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.34em;
-      color: #D4AF7C;
-      animation: introCtaPulse 2.1s ease-in-out infinite;
-      transition: opacity 0.25s ease;
-    }
-
-    .sticky-header {
-      background-color: rgba(0, 0, 0, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    .header-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .header-bk-logo {
-      width: clamp(32px, 8vw, 42px);
-      height: clamp(32px, 8vw, 42px);
-      object-fit: contain;
-      display: block;
-      flex-shrink: 0;
-    }
-
-    .triangle-hub-wrapper {
-      position: relative;
-      width: min(92vw, 540px);
-      height: min(56dvh, 460px);
-      margin: 0 auto;
-      z-index: 10;
-    }
-
-    .triangle-center-emblem {
-      position: absolute;
-      left: 50%;
-      top: 54%;
-      transform: translate(-50%, -50%);
-      width: clamp(100px, 25vw, 160px);
-      height: clamp(100px, 25vw, 160px);
-      opacity: 0.14;
-      pointer-events: none;
-      user-select: none;
-      z-index: 2;
-      animation: none !important;
-      transition: none !important;
-    }
-
-    .triangle-center-emblem img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: contain;
-      background: transparent;
-      border: 0;
-      animation: none !important;
-      transition: none !important;
-    }
-
-    .vertex-node {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      z-index: 10;
+      transition: transform 0.25s ease;
       background: transparent;
       border: 0;
       padding: 0;
-      cursor: pointer;
-      outline: none;
+    }
+    .hub-node:hover { transform: translate(-50%, -50%) scale(1.06); }
+    .hub-node:active { transform: translate(-50%, -50%) scale(0.97); }
+    .hub-top { left: 50%; top: 17%; }
+    .hub-left { left: 20%; top: 79%; }
+    .hub-right { left: 80%; top: 79%; }
+
+    .hub-logo-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 9999px;
+      padding: 8px;
+      background: radial-gradient(circle, rgba(20, 22, 29, 0.96) 0%, rgba(7, 8, 11, 0.98) 100%);
+      border: 1.5px solid rgba(212, 175, 124, 0.42);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.9), 0 0 20px rgba(212, 175, 124, 0.18);
       display: flex;
       align-items: center;
       justify-content: center;
     }
-
-    .vertex-top {
-      left: 50%;
-      top: 17%;
+    .hub-node-label {
+      padding: 3px 11px;
+      border-radius: 9999px;
+      background: rgba(12, 14, 18, 0.92);
+      border: 1px solid rgba(212, 175, 124, 0.4);
+      font-size: 11px;
+      font-weight: 800;
+      color: #F3DFC1;
+      white-space: nowrap;
     }
 
-    .vertex-left {
-      left: 20%;
-      top: 80%;
+    /* 공통 섹션/매치 카드 */
+    .beer-section-card {
+      background: linear-gradient(160deg, #101218 0%, #07080B 100%);
+      border: 1px solid rgba(212, 175, 124, 0.28);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
     }
-
-    .vertex-right {
-      left: 80%;
-      top: 80%;
+    .beer-match-card {
+      background: #0B0D12;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.2s ease;
     }
-
-    @keyframes classicFloat {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-9px);
-      }
+    .beer-match-card:hover {
+      border-color: rgba(212, 175, 124, 0.5);
     }
-
-    .float-slot-1 {
-      animation: classicFloat 3.6s ease-in-out 0s infinite;
+    .beer-tab-btn {
+      transition: all 0.2s ease;
     }
-
-    .float-slot-2 {
-      animation: classicFloat 3.6s ease-in-out 0.9s infinite;
-    }
-
-    .float-slot-3 {
-      animation: classicFloat 3.6s ease-in-out 1.8s infinite;
-    }
-
-    .league-logo-img {
-      width: clamp(88px, 22vw, 138px);
-      height: clamp(88px, 22vw, 138px);
-      aspect-ratio: 1 / 1;
-      max-width: 100%;
-      max-height: 100%;
-      display: block;
-      object-fit: contain;
-      background: transparent;
-      border: 0;
-      filter:
-        drop-shadow(0 10px 18px rgba(0, 0, 0, 0.92))
-        drop-shadow(0 0 18px rgba(212, 175, 124, 0.28));
-      transition: filter 0.25s ease;
-    }
-
-    .league-logo-circle {
-      border-radius: 50%;
-    }
-
-    .kahl-circle-wrapper {
-      width: clamp(88px, 22vw, 138px);
-      height: clamp(88px, 22vw, 138px);
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
-      overflow: hidden;
-      background-color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      filter:
-        drop-shadow(0 10px 18px rgba(0, 0, 0, 0.92))
-        drop-shadow(0 0 18px rgba(212, 175, 124, 0.28));
-      transition: filter 0.25s ease;
-    }
-
-    .kahl-circle-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .vertex-node:hover .league-logo-img,
-    .vertex-node:focus-visible .league-logo-img,
-    .vertex-node:hover .kahl-circle-wrapper,
-    .vertex-node:focus-visible .kahl-circle-wrapper {
-      filter:
-        drop-shadow(0 14px 24px rgba(0, 0, 0, 0.95))
-        drop-shadow(0 0 28px rgba(243, 223, 193, 0.55));
-    }
-
-    #leagueModalBackdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background-color: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-
-    #leagueModalBackdrop.open {
-      display: flex;
-    }
-
-    .modal-panel {
-      width: 100%;
-      max-width: 480px;
-      border-radius: 1.5rem;
-      background: linear-gradient(160deg, #12141A 0%, #07080B 100%);
-      border: 1px solid rgba(212, 175, 124, 0.42);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95), 0 0 36px rgba(212, 175, 124, 0.16);
-      overflow: hidden;
+    .beer-tab-btn.active {
+      background: linear-gradient(135deg, #F3DFC1 0%, #D4AF7C 100%);
+      color: #000000;
+      box-shadow: 0 4px 16px rgba(212, 175, 124, 0.35);
     }
   </style>
 </head>
-<body id="mainBody" class="font-sans lock-scroll flex flex-col min-h-[100dvh]">
+<body class="font-sans flex flex-col min-h-[100dvh]">
 
-  <canvas id="goldEmberCanvas" aria-hidden="true"></canvas>
-
-  <div id="introSplashOverlay" role="button" tabindex="0" aria-label="BLACKKNIGHTS 입장하기">
-    <div class="intro-logo-stage">
-      <img
-        src="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png?v=20261217"
-        alt="BLACKKNIGHTS 로고"
-        class="intro-logo-img"
-        onerror="this.onerror=null;this.src='./logo.png?v=20261217';"
-      />
+  <!-- ==================== 처음 로고 클릭 인트로 화면 ==================== -->
+  <div id="introSplash" class="fixed inset-0 z-50 bg-black flex flex-col items-center justify-center px-6 text-center">
+    <div class="w-40 h-40 sm:w-48 sm:h-48 intro-logo-float mb-6">
+      <button type="button" onclick="enterLeagueHub()" class="w-full h-full bg-transparent border-0 p-0 cursor-pointer focus:outline-none" aria-label="블랙나이츠 허브 입장">
+        <img
+          src="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png?v=3"
+          alt="BLACKKNIGHTS 로고"
+          class="bk-logo-clean w-full h-full object-contain"
+          onerror="this.onerror=null;this.src='https://placehold.co/192x192/08090C/D4AF7C?text=BK';"
+        />
+      </button>
     </div>
-    <p id="introSplashCta" class="intro-cta font-display">TAP TO ENTER</p>
+    <h1 class="font-stadium text-3xl sm:text-4xl tracking-wider text-white">BLACKKNIGHTS</h1>
+    <p class="text-[11px] font-display font-bold tracking-[0.26em] text-bk-gold mt-1.5 mb-8">
+      OFFICIAL ICE HOCKEY CLUB
+    </p>
+    <button
+      type="button"
+      onclick="enterLeagueHub()"
+      class="px-6 py-2.5 rounded-full bg-bk-gold/15 hover:bg-bk-gold/25 border border-bk-gold/50 text-xs font-black tracking-[0.14em] text-bk-goldLight slow-blink-text transition-colors"
+    >
+      로고를 눌러 입장하세요
+    </button>
   </div>
 
-  <header class="sticky-header sticky top-0 z-40 border-b border-bk-graphite/70">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <div class="header-brand">
-        <img
-          src="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png?v=20261217"
-          onerror="this.onerror=null;this.src='./logo.png?v=20261217';"
-          alt="BLACKKNIGHTS Logo"
-          class="header-bk-logo"
-        />
+  <!-- ==================== 메인 상단 헤더 ==================== -->
+  <header class="w-full border-b border-bk-graphite/80 bg-black/95 backdrop-blur-md sticky top-0 z-30 overflow-hidden">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        <div class="w-9 h-9 shrink-0">
+          <img
+            src="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png?v=3"
+            alt="BLACKKNIGHTS 로고"
+            class="bk-logo-clean"
+            onerror="this.onerror=null;this.src='https://placehold.co/72x72/08090C/D4AF7C?text=BK';"
+          />
+        </div>
         <div class="min-w-0">
-          <h1 class="font-stadium text-xl sm:text-2xl tracking-wider text-white leading-none">
-            BLACKKNIGHTS
-          </h1>
-          <p class="text-[11px] sm:text-xs font-display font-semibold tracking-[0.14em] text-bk-gold/90 mt-1 truncate">
-            ICE HOCKEY CLUB
+          <h1 class="font-stadium text-lg sm:text-xl tracking-wider text-white leading-none truncate">BLACKKNIGHTS</h1>
+          <p class="text-[9px] sm:text-[10px] font-display font-bold tracking-[0.14em] text-bk-gold/90 mt-0.5 truncate">
+            OFFICIAL ICE HOCKEY CLUB
           </p>
         </div>
       </div>
+      <span class="shrink-0 whitespace-nowrap inline-flex items-center px-2.5 sm:px-3 py-1 rounded-full bg-bk-gold/15 border border-bk-gold/40 text-[10px] sm:text-[11px] font-display font-black tracking-[0.1em] text-bk-goldLight">
+        LEAGUE HUB
+      </span>
     </div>
   </header>
 
-  <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-8 sm:py-12">
-    <div class="text-center mb-4 sm:mb-6">
-      <p class="text-[11px] font-display font-bold tracking-[0.26em] text-bk-gold uppercase">
-        Official League Hub
+  <!-- ==================== 메인 삼각형 허브 ==================== -->
+  <main id="mainHubView" class="flex-1 w-full max-w-4xl mx-auto px-4 py-8 sm:py-12 flex flex-col items-center justify-center">
+    <div class="text-center max-w-md mx-auto mb-6 sm:mb-8 space-y-2">
+      <p class="text-[11px] font-display font-black tracking-[0.26em] text-bk-gold uppercase">
+        Select Active League
       </p>
-      <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight mt-1.5">
+      <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight slow-blink-text">
         참가 중인 리그를 선택하세요
       </h2>
+      <p class="text-xs sm:text-sm text-slate-400">
+        각 리그 로고를 눌러 일정 및 경기 결과를 확인할 수 있습니다.
+      </p>
     </div>
 
-    <div class="triangle-hub-wrapper" aria-label="BLACKKNIGHTS 리그 허브">
-      <div class="triangle-center-emblem" aria-hidden="true">
+    <div class="hub-stage" aria-label="참가 리그 선택 허브">
+      <div class="hub-ambient" aria-hidden="true"></div>
+      <svg class="hub-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="50,17 20,79 80,79" class="hub-base-tri" />
+        <polygon points="50,17 20,79 80,79" class="hub-beam" />
+      </svg>
+
+      <!-- 중앙 BK 워터마크 -->
+      <div class="hub-watermark" aria-hidden="true">
         <img
-          src="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png?v=20261217"
+          src="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png?v=3"
           alt=""
-          onerror="this.onerror=null;this.src='./logo.png?v=20261217';"
+          class="w-full h-full object-contain"
+          onerror="this.onerror=null;this.style.display='none';"
         />
       </div>
 
-      <button
-        type="button"
-        class="vertex-node vertex-top"
-        onclick="openLeagueModal('beer')"
-        aria-label="비어리그 상세 보기"
-      >
-        <img
-          src="https://kjh3319-arch.github.io/BLACK-KNIGHT/beer.png"
-          alt="비어리그 로고"
-          class="league-logo-img float-slot-1"
-          onerror="this.onerror=null;this.src='./beer.png';"
-        />
-      </button>
-
-      <button
-        type="button"
-        class="vertex-node vertex-left"
-        onclick="openLeagueModal('kaihl')"
-        aria-label="KAIHL 상세 보기"
-      >
-        <img
-          src="https://kjh3319-arch.github.io/BLACK-KNIGHT/KAIHL.png"
-          alt="KAIHL 로고"
-          class="league-logo-img league-logo-circle float-slot-2"
-          onerror="this.onerror=null;this.src='./KAIHL.png';"
-        />
-      </button>
-
-      <button
-        type="button"
-        class="vertex-node vertex-right"
-        onclick="openLeagueModal('kahl')"
-        aria-label="KAHL 상세 보기"
-      >
-        <div class="kahl-circle-wrapper float-slot-3">
+      <!-- 상단: 비어리그 -->
+      <button type="button" onclick="openBeerLeagueView()" class="hub-node hub-top" aria-label="비어리그 열기">
+        <div class="hub-logo-ring">
           <img
-            src="https://kjh3319-arch.github.io/BLACK-KNIGHT/KAHL.png"
-            alt="KAHL 로고"
-            onerror="this.onerror=null;this.src='./KAHL.png';"
+            src="https://kjh3319-arch.github.io/BLACK-KNIGHT/beer.png"
+            alt="비어리그"
+            class="w-full h-full object-contain"
+            onerror="this.onerror=null;this.src='https://placehold.co/96x96/08090C/D4AF7C?text=BEER';"
           />
         </div>
+        <span class="hub-node-label">비어리그</span>
+      </button>
+
+      <!-- 좌하단: KAIHL -->
+      <button type="button" onclick="openKaihlLeagueView()" class="hub-node hub-left" aria-label="KAIHL 열기">
+        <div class="hub-logo-ring">
+          <img
+            src="https://kjh3319-arch.github.io/BLACK-KNIGHT/KAIHL.png"
+            alt="KAIHL"
+            class="w-full h-full object-contain"
+            onerror="this.onerror=null;this.src='https://placehold.co/96x96/08090C/D4AF7C?text=KAIHL';"
+          />
+        </div>
+        <span class="hub-node-label">KAIHL</span>
+      </button>
+
+      <!-- 우하단: KAHL -->
+      <button type="button" onclick="openKahlLeagueView()" class="hub-node hub-right" aria-label="KAHL 열기">
+        <div class="hub-logo-ring">
+          <img
+            src="https://kjh3319-arch.github.io/BLACK-KNIGHT/KAHL.png"
+            alt="KAHL"
+            class="w-full h-full object-contain"
+            onerror="this.onerror=null;this.src='https://placehold.co/96x96/08090C/D4AF7C?text=KAHL';"
+          />
+        </div>
+        <span class="hub-node-label">KAHL</span>
       </button>
     </div>
   </main>
 
-  <footer class="relative z-10 w-full border-t border-bk-graphite/60 py-5 text-center">
-    <p class="text-xs font-display font-semibold tracking-[0.16em] text-slate-400">
+  <!-- ==================== 1. 비어리그 전용 뷰 ==================== -->
+  <section id="beerLeagueView" class="hidden fixed inset-0 z-40 bg-black flex flex-col">
+    <header class="shrink-0 h-14 sm:h-16 px-3 sm:px-5 border-b border-bk-graphite/80 bg-black/95 flex items-center justify-between gap-2 overflow-hidden">
+      <button type="button" onclick="closeBeerLeagueView()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-bk-graphite bg-bk-card hover:border-bk-gold/60 text-xs font-bold text-slate-200 hover:text-white">
+        ← 리그 허브
+      </button>
+      <div class="min-w-0 flex-1 flex items-center justify-center gap-1.5 text-center">
+        <span class="text-[11px] sm:text-sm font-display font-extrabold tracking-[0.06em] text-bk-gold truncate">
+          BLACKKNIGHTS · BEER LEAGUE
+        </span>
+        <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-bk-gold/15 border border-bk-gold/40 text-[10px] font-display font-black text-bk-goldLight shrink-0">
+          KBIL 12TH
+        </span>
+      </div>
+      <a href="https://kjh3319-arch.github.io/kbil1212/" target="_blank" rel="noopener noreferrer" class="shrink-0 whitespace-nowrap inline-flex items-center px-2.5 sm:px-3 py-1.5 rounded-xl border border-bk-graphite bg-bk-card hover:border-bk-gold/60 text-[11px] sm:text-xs font-bold text-slate-200">
+        원본 열기 ↗
+      </a>
+    </header>
+
+    <div class="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
+      <div class="max-w-3xl mx-auto space-y-5">
+        <div class="beer-section-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png?v=3" alt="BK" class="w-11 h-11 object-contain shrink-0" onerror="this.onerror=null;this.src='https://placehold.co/88x88/08090C/D4AF7C?text=BK';" />
+            <div class="min-w-0">
+              <p class="text-[10px] font-display font-bold tracking-[0.2em] text-bk-gold">MY TEAM</p>
+              <h2 class="text-base sm:text-lg font-black text-white truncate">블랙나이츠 (BLACKKNIGHTS)</h2>
+              <p id="beerSyncStatus" class="text-[11px] text-amber-300/90 mt-0.5">Firebase 실시간 연동 대기 중...</p>
+            </div>
+          </div>
+          <button type="button" onclick="fetchBeerLeagueRealtime(true)" class="shrink-0 px-3 py-1.5 rounded-xl bg-bk-gold/15 hover:bg-bk-gold/25 border border-bk-gold/45 text-xs font-bold text-bk-goldLight">
+            새로고침 ↻
+          </button>
+        </div>
+
+        <nav class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-[#0B0D12] border border-bk-graphite/80">
+          <button type="button" id="beerTabBtn-schedule" onclick="switchBeerLeagueTab('schedule')" class="beer-tab-btn active py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5">
+            <span>일정</span>
+            <span id="beerUpcomingCount" class="text-[10px] px-1.5 py-0.5 rounded-full bg-black/20 font-display">0</span>
+          </button>
+          <button type="button" id="beerTabBtn-results" onclick="switchBeerLeagueTab('results')" class="beer-tab-btn py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold text-slate-300 flex items-center justify-center gap-1.5">
+            <span>결과</span>
+            <span id="beerCompletedCount" class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/10 font-display">0</span>
+          </button>
+        </nav>
+
+        <section id="beerPanel-schedule" class="beer-section-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-bk-graphite/70 pb-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-black text-white">예정 일정</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">다가오는 블랙나이츠 비어리그 경기입니다.</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-[10px] font-display font-black text-sky-300">UPCOMING</span>
+          </div>
+          <div id="beerUpcomingList" class="space-y-3"></div>
+        </section>
+
+        <section id="beerPanel-results" class="hidden beer-section-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-bk-graphite/70 pb-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-black text-white">종료 결과</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">경기 스코어, 득점 현황 및 영상 링크입니다.</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-bk-gold/20 border border-bk-gold/40 text-[10px] font-display font-black text-bk-goldLight">FINAL</span>
+          </div>
+          <div id="beerCompletedList" class="space-y-3"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. KAIHL 전용 뷰 ==================== -->
+  <section id="kaihlLeagueView" class="hidden fixed inset-0 z-40 bg-black flex flex-col">
+    <header class="shrink-0 h-14 sm:h-16 px-3 sm:px-5 border-b border-bk-graphite/80 bg-black/95 flex items-center justify-between gap-2 overflow-hidden">
+      <button type="button" onclick="closeKaihlLeagueView()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-bk-graphite bg-bk-card hover:border-bk-gold/60 text-xs font-bold text-slate-200">
+        ← 리그 허브
+      </button>
+      <div class="min-w-0 flex-1 text-center">
+        <span class="text-[11px] sm:text-sm font-display font-extrabold tracking-[0.06em] text-bk-gold truncate block">
+          BLACKKNIGHTS · KAIHL (목동리그 DIV A)
+        </span>
+      </div>
+      <a href="https://icehockey.or.kr/" target="_blank" rel="noopener noreferrer" class="shrink-0 whitespace-nowrap inline-flex items-center px-2.5 sm:px-3 py-1.5 rounded-xl border border-bk-graphite bg-bk-card hover:border-bk-gold/60 text-[11px] sm:text-xs font-bold text-slate-200">
+        원본 열기 ↗
+      </a>
+    </header>
+
+    <div class="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
+      <div class="max-w-3xl mx-auto space-y-5">
+        <div class="beer-section-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png?v=3" alt="BK" class="w-11 h-11 object-contain shrink-0" onerror="this.onerror=null;this.src='https://placehold.co/88x88/08090C/D4AF7C?text=BK';" />
+            <div class="min-w-0">
+              <p class="text-[10px] font-display font-bold tracking-[0.2em] text-bk-gold">2026-27 SEASON · 목동리그 DIV A</p>
+              <h2 class="text-base sm:text-lg font-black text-white truncate">블랙나이츠 (BKN)</h2>
+              <p class="text-[11px] text-emerald-400 font-bold mt-0.5">현재 1위 · 3승 0패 · 득실 +6 · 승점 9점</p>
+            </div>
+          </div>
+          <a href="https://icehockey.or.kr/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-xl bg-bk-gold/15 border border-bk-gold/45 text-xs font-bold text-bk-goldLight">
+            KAIHL 공식 ↗
+          </a>
+        </div>
+
+        <nav class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-[#0B0D12] border border-bk-graphite/80">
+          <button type="button" id="kaihlTabBtn-schedule" onclick="switchKaihlLeagueTab('schedule')" class="beer-tab-btn py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold text-slate-300 flex items-center justify-center gap-1.5">
+            <span>일정</span>
+            <span id="kaihlUpcomingCount" class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/10 font-display">0</span>
+          </button>
+          <button type="button" id="kaihlTabBtn-results" onclick="switchKaihlLeagueTab('results')" class="beer-tab-btn active py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5">
+            <span>결과</span>
+            <span id="kaihlCompletedCount" class="text-[10px] px-1.5 py-0.5 rounded-full bg-black/20 font-display">0</span>
+          </button>
+        </nav>
+
+        <section id="kaihlPanel-schedule" class="hidden beer-section-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-bk-graphite/70 pb-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-black text-white">예정 일정</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">다가오는 블랙나이츠 KAIHL 경기입니다.</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-[10px] font-display font-black text-sky-300">UPCOMING</span>
+          </div>
+          <div id="kaihlUpcomingList" class="space-y-3"></div>
+        </section>
+
+        <section id="kaihlPanel-results" class="beer-section-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-bk-graphite/70 pb-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-black text-white">종료 결과</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">2026-27 목동리그 Div A 경기 결과 및 MVP입니다.</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-bk-gold/20 border border-bk-gold/40 text-[10px] font-display font-black text-bk-goldLight">FINAL</span>
+          </div>
+          <div id="kaihlCompletedList" class="space-y-3"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. KAHL 전용 뷰 ==================== -->
+  <section id="kahlLeagueView" class="hidden fixed inset-0 z-40 bg-black flex flex-col">
+    <header class="shrink-0 h-14 sm:h-16 px-3 sm:px-5 border-b border-bk-graphite/80 bg-black/95 flex items-center justify-between gap-2 overflow-hidden">
+      <button type="button" onclick="closeKahlLeagueView()" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-bk-graphite bg-bk-card hover:border-bk-gold/60 text-xs font-bold text-slate-200">
+        ← 리그 허브
+      </button>
+      <div class="min-w-0 flex-1 text-center">
+        <span class="text-[11px] sm:text-sm font-display font-extrabold tracking-[0.06em] text-bk-gold truncate block">
+          BLACKKNIGHTS · KAHL (DIV 8N)
+        </span>
+      </div>
+      <a href="https://kahl.kr/" target="_blank" rel="noopener noreferrer" class="shrink-0 whitespace-nowrap inline-flex items-center px-2.5 sm:px-3 py-1.5 rounded-xl border border-bk-graphite bg-bk-card hover:border-bk-gold/60 text-[11px] sm:text-xs font-bold text-slate-200">
+        원본 열기 ↗
+      </a>
+    </header>
+
+    <div class="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
+      <div class="max-w-3xl mx-auto space-y-5">
+        <div class="beer-section-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://kjh3319-arch.github.io/BLACK-KNIGHT/logo.png?v=3" alt="BK" class="w-11 h-11 object-contain shrink-0" onerror="this.onerror=null;this.src='https://placehold.co/88x88/08090C/D4AF7C?text=BK';" />
+            <div class="min-w-0">
+              <p class="text-[10px] font-display font-bold tracking-[0.2em] text-bk-gold">2026 SEASON · KAHL DIV 8N</p>
+              <h2 class="text-base sm:text-lg font-black text-white truncate">블랙나이츠 (BLACKKNIGHTS)</h2>
+              <p class="text-[11px] text-emerald-400 font-bold mt-0.5">2026 정규리그 DIV 8N 최종 3위</p>
+            </div>
+          </div>
+          <a href="https://kahl.kr/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-xl bg-bk-gold/15 border border-bk-gold/45 text-xs font-bold text-bk-goldLight">
+            KAHL 공식 ↗
+          </a>
+        </div>
+
+        <nav class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-[#0B0D12] border border-bk-graphite/80">
+          <button type="button" id="kahlTabBtn-schedule" onclick="switchKahlLeagueTab('schedule')" class="beer-tab-btn active py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5">
+            <span>일정</span>
+            <span id="kahlUpcomingCount" class="text-[10px] px-1.5 py-0.5 rounded-full bg-black/20 font-display">0</span>
+          </button>
+          <button type="button" id="kahlTabBtn-results" onclick="switchKahlLeagueTab('results')" class="beer-tab-btn py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold text-slate-300 flex items-center justify-center gap-1.5">
+            <span>결과</span>
+            <span id="kahlCompletedCount" class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/10 font-display">0</span>
+          </button>
+        </nav>
+
+        <section id="kahlPanel-schedule" class="beer-section-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-bk-graphite/70 pb-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-black text-white">예정 일정</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">다가오는 블랙나이츠 KAHL 경기 일정입니다.</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-[10px] font-display font-black text-sky-300">UPCOMING</span>
+          </div>
+          <div id="kahlUpcomingList" class="space-y-3"></div>
+        </section>
+
+        <section id="kahlPanel-results" class="hidden beer-section-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-bk-graphite/70 pb-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-black text-white">2026 정규리그 결과</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">KAHL DIV 8N 공식 성적 요약입니다.</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-bk-gold/20 border border-bk-gold/40 text-[10px] font-display font-black text-bk-goldLight">FINAL</span>
+          </div>
+          <div id="kahlCompletedList" class="space-y-3"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- 하단 푸터 -->
+  <footer class="w-full border-t border-bk-graphite/50 py-5 text-center text-xs text-slate-500">
+    <p class="font-display font-semibold tracking-[0.14em] text-slate-400">
       BLACKKNIGHTS ICE HOCKEY CLUB
     </p>
   </footer>
 
-  <div id="leagueModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleBackdropClick(event)">
-    <div class="modal-panel">
-      <div class="flex items-start justify-between gap-4 px-6 py-5 border-b border-bk-graphite/80">
-        <div>
-          <span id="modalBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-bk-gold/15 border border-bk-gold/40 text-[10px] font-display font-black tracking-[0.16em] text-bk-goldLight">
-            LEAGUE
-          </span>
-          <h3 id="modalTitle" class="text-xl font-black text-white mt-2">
-            리그 정보
-          </h3>
-        </div>
-        <button
-          type="button"
-          onclick="closeLeagueModal()"
-          aria-label="모달 닫기"
-          class="w-9 h-9 rounded-full border border-bk-graphite bg-bk-card hover:border-bk-gold/60 text-slate-300 hover:text-white flex items-center justify-center transition-colors shrink-0"
-        >
-          ✕
-        </button>
-      </div>
-      <div id="modalContent" class="px-6 py-6 text-sm text-slate-300 leading-relaxed space-y-4">
-      </div>
-      <div class="px-6 py-4 border-t border-bk-graphite/70 bg-black/40 flex justify-end">
-        <button
-          type="button"
-          onclick="closeLeagueModal()"
-          class="px-5 py-2 rounded-xl bg-bk-gold/15 hover:bg-bk-gold/25 border border-bk-gold/50 text-xs font-bold text-bk-goldLight transition-colors"
-        >
-          닫기
-        </button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const LEAGUE_DATA = {
-      beer: {
-        badge: 'KIBL · BEER LEAGUE',
-        title: '비어리그 (Beer League)',
-        html: `
-          <div class="rounded-2xl border border-bk-gold/30 bg-bk-gold/5 p-4 text-center">
-            <p class="text-bk-goldLight font-bold text-sm">BLACKKNIGHTS 비어리그 공식 허브</p>
-            <p class="text-xs text-slate-400 mt-1.5">경기 일정, 순위표 및 선수 기록 데이터가 이곳에 연동됩니다.</p>
-          </div>
-          <div class="grid grid-cols-3 gap-2.5 text-center">
-            <div class="rounded-xl border border-bk-graphite/80 bg-black/50 p-3">
-              <div class="text-[10px] font-bold text-bk-gold tracking-wider">순위표</div>
-              <div class="text-xs text-slate-300 mt-1">연동 예정</div>
-            </div>
-            <div class="rounded-xl border border-bk-graphite/80 bg-black/50 p-3">
-              <div class="text-[10px] font-bold text-bk-gold tracking-wider">일정·결과</div>
-              <div class="text-xs text-slate-300 mt-1">연동 예정</div>
-            </div>
-            <div class="rounded-xl border border-bk-graphite/80 bg-black/50 p-3">
-              <div class="text-[10px] font-bold text-bk-gold tracking-wider">개인기록</div>
-              <div class="text-xs text-slate-300 mt-1">연동 예정</div>
-            </div>
-          </div>
-        `
+    /* ==================== 공통 유틸 ==================== */
+    function isBkTeamName(name) {
+      const n = String(name || '').replace(/\s+/g, '').toUpperCase();
+      return n.includes('블랙나이츠') || n.includes('BLACKKNIGHTS') || n === 'BKN';
+    }
+
+    function calcDDay(dateStr) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(dateStr + 'T00:00:00');
+      if (isNaN(target.getTime())) return '';
+      const diff = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+      if (diff === 0) return 'D-DAY';
+      if (diff > 0) return `D-${diff}`;
+      return `D+${Math.abs(diff)}`;
+    }
+
+    function hideAllViews() {
+      document.getElementById('beerLeagueView').classList.add('hidden');
+      document.getElementById('kaihlLeagueView').classList.add('hidden');
+      document.getElementById('kahlLeagueView').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    /* ==================== 1. 비어리그 (Firebase 실시간) ==================== */
+    const FIREBASE_DB_URL = 'https://beer-league-d6e0b-default-rtdb.firebaseio.com';
+    const BEER_MATCHES_PATHS = [
+      'kibl_season12/matches.json',
+      'matches.json',
+      'kibl/matches.json',
+      'kibl_12th/matches.json'
+    ];
+    const DEFAULT_CRUSH_YT = 'https://youtu.be/fcfyhHUEiuk?si=hutSFiGfTNhiD50j';
+
+    let beerUpcoming = [
+      { date: '2026-12-26', time: '22:30', rink: '제니스 1링크', home: '아레스B', away: '블랙나이츠' },
+      { date: '2027-01-09', time: '22:45', rink: '의정부 실내빙상장', home: '의정부위니아', away: '블랙나이츠' },
+      { date: '2027-01-17', time: '23:15', rink: '제니스 2링크', home: '블랙나이츠', away: '웨스트하키' }
+    ];
+    let beerStandings = [];
+    let beerCompleted = [
+      {
+        date: '2026-12-09',
+        time: '23:30',
+        rink: '제니스 1링크',
+        home: '블랙나이츠',
+        away: '크러쉬',
+        homeScore: 3,
+        awayScore: 0,
+        youtubeUrl: DEFAULT_CRUSH_YT,
+        scorers: ['1P 12:23 민현기', '2P 11:50 김종환', '3P 00:37 이진규']
       },
-      kaihl: {
-        badge: 'KAIHL',
-        title: 'KAIHL · 준비 중',
-        html: `
-          <div class="rounded-2xl border border-bk-graphite/80 bg-black/50 p-5 text-center">
-            <p class="text-white font-bold text-sm">KAIHL 리그 데이터 준비 중입니다.</p>
-            <p class="text-xs text-slate-400 mt-2">시즌 일정 및 팀 기록이 확정되는 대로 순차적으로 업데이트됩니다.</p>
-          </div>
-        `
-      },
-      kahl: {
-        badge: 'KAHL LEAGUE',
-        title: 'KAHL · 준비 중',
-        html: `
-          <div class="rounded-2xl border border-bk-graphite/80 bg-black/50 p-5 text-center">
-            <p class="text-white font-bold text-sm">KAHL 리그 데이터 준비 중입니다.</p>
-            <p class="text-xs text-slate-400 mt-2">시즌 일정 및 팀 기록이 확정되는 대로 순차적으로 업데이트됩니다.</p>
-          </div>
-        `
+      {
+        date: '2026-11-22',
+        time: '23:15',
+        rink: '목동 아이스링크',
+        home: '오르카',
+        away: '블랙나이츠',
+        homeScore: 4,
+        awayScore: 0,
+        youtubeUrl: '',
+        scorers: []
       }
-    };
+    ];
 
-    let isIntroTransitioning = false;
-
-    function enterDashboard() {
-      const overlay = document.getElementById('introSplashOverlay');
-      const ctaEl = document.getElementById('introSplashCta');
-      const body = document.getElementById('mainBody');
-
-      if (!overlay || overlay.classList.contains('intro-hidden') || isIntroTransitioning) return;
-      isIntroTransitioning = true;
-
-      if (ctaEl) ctaEl.style.opacity = '0';
-      overlay.classList.add('intro-hidden');
-      if (body) body.classList.remove('lock-scroll');
-
-      setTimeout(() => {
-        overlay.style.display = 'none';
-        isIntroTransitioning = false;
-      }, 560);
+    function openBeerLeagueView() {
+      hideAllViews();
+      document.getElementById('beerLeagueView').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      switchBeerLeagueTab('schedule');
+      renderBeerLeague();
+      fetchBeerLeagueRealtime(false);
     }
 
-    function openLeagueModal(leagueKey) {
-      const data = LEAGUE_DATA[leagueKey];
-      if (!data) return;
-
-      const backdrop = document.getElementById('leagueModalBackdrop');
-      const badge = document.getElementById('modalBadge');
-      const title = document.getElementById('modalTitle');
-      const content = document.getElementById('modalContent');
-
-      badge.textContent = data.badge;
-      title.textContent = data.title;
-      content.innerHTML = data.html;
-      backdrop.classList.add('open');
+    function closeBeerLeagueView() {
+      hideAllViews();
     }
 
-    function closeLeagueModal() {
-      const backdrop = document.getElementById('leagueModalBackdrop');
-      if (backdrop) backdrop.classList.remove('open');
-    }
-
-    function handleBackdropClick(event) {
-      if (event.target.id === 'leagueModalBackdrop') {
-        closeLeagueModal();
-      }
-    }
-
-    function initGoldEmbers() {
-      const canvas = document.getElementById('goldEmberCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let width = 0;
-      let height = 0;
-      const embers = [];
-      const emberCount = 36;
-
-      function resizeCanvas() {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width;
-        canvas.height = height;
-      }
-
-      function createEmber(randomY) {
-        return {
-          x: Math.random() * width,
-          y: randomY ? Math.random() * height : height + Math.random() * 40,
-          r: 0.8 + Math.random() * 1.8,
-          vy: 0.25 + Math.random() * 0.65,
-          vx: (Math.random() - 0.5) * 0.35,
-          alpha: 0.18 + Math.random() * 0.55
-        };
-      }
-
-      resizeCanvas();
-      for (let i = 0; i < emberCount; i++) {
-        embers.push(createEmber(true));
-      }
-
-      window.addEventListener('resize', resizeCanvas);
-
-      function render() {
-        ctx.clearRect(0, 0, width, height);
-        for (let i = 0; i < embers.length; i++) {
-          const e = embers[i];
-          e.y -= e.vy;
-          e.x += e.vx;
-
-          if (e.y < -20 || e.x < -20 || e.x > width + 20) {
-            embers[i] = createEmber(false);
-            continue;
-          }
-
-          ctx.beginPath();
-          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(212, 175, 124, ${e.alpha})`;
-          ctx.shadowBlur = 8;
-          ctx.shadowColor = 'rgba(243, 223, 193, 0.7)';
-          ctx.fill();
-        }
-        requestAnimationFrame(render);
-      }
-
-      render();
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const overlay = document.getElementById('introSplashOverlay');
-      if (overlay) {
-        overlay.addEventListener('click', enterDashboard);
-        overlay.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            enterDashboard();
-          }
-        });
-      }
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          closeLeagueModal();
+    function switchBeerLeagueTab(tab) {
+      ['schedule', 'results'].forEach(t => {
+        const btn = document.getElementById(`beerTabBtn-${t}`);
+        const panel = document.getElementById(`beerPanel-${t}`);
+        if (t === tab) {
+          btn.classList.add('active', 'font-black');
+          btn.classList.remove('text-slate-300', 'font-bold');
+          panel.classList.remove('hidden');
+        } else {
+          btn.classList.remove('active', 'font-black');
+          btn.classList.add('text-slate-300', 'font-bold');
+          panel.classList.add('hidden');
         }
       });
+    }
 
-      initGoldEmbers();
+    function extractYoutubeUrl(m) {
+      const url = m.youtubeUrl || m.youtube || m.videoUrl || m.video || m.youtubeLink || m.highlightUrl || m.youtube_url || m.video_url || m.link || m.url || '';
+      if (url) return url;
+      if (m.date === '2026-12-09' && (isBkTeamName(m.home) || isBkTeamName(m.away))) {
+        return DEFAULT_CRUSH_YT;
+      }
+      return '';
+    }
+
+    function renderBeerLeague() {
+      const upCountEl = document.getElementById('beerUpcomingCount');
+      const doneCountEl = document.getElementById('beerCompletedCount');
+      if (upCountEl) upCountEl.textContent = beerUpcoming.length;
+      if (doneCountEl) doneCountEl.textContent = beerCompleted.length;
+
+      const upListEl = document.getElementById('beerUpcomingList');
+      if (upListEl) {
+        upListEl.innerHTML = beerUpcoming.length
+          ? beerUpcoming.map(m => {
+              const isBkHome = isBkTeamName(m.home);
+              const dDay = calcDDay(m.date);
+              return `
+                <article class="beer-match-card rounded-2xl p-4 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-display font-black text-[10px]">UPCOMING</span>
+                      <span class="font-bold text-slate-200">${m.date} · ${m.time}</span>
+                      ${dDay ? `<span class="font-display font-black text-bk-gold">${dDay}</span>` : ''}
+                    </div>
+                    <span class="text-slate-400">📍 ${m.rink}</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-3 pt-1">
+                    <div class="flex-1 text-right">
+                      <p class="text-sm sm:text-base font-black ${isBkHome ? 'text-bk-goldLight' : 'text-white'}">${m.home}</p>
+                      <p class="text-[10px] font-display font-bold text-bk-gold/80">HOME</p>
+                    </div>
+                    <span class="text-xs sm:text-sm font-display font-black text-sky-400 px-2">VS</span>
+                    <div class="flex-1 text-left">
+                      <p class="text-sm sm:text-base font-black ${!isBkHome ? 'text-bk-goldLight' : 'text-white'}">${m.away}</p>
+                      <p class="text-[10px] font-display font-bold text-sky-300/80">AWAY</p>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')
+          : '<p class="text-xs text-slate-400 text-center py-6">예정된 경기가 없습니다.</p>';
+      }
+
+      const bkStandingsRow = beerStandings.find(r => r.isBk);
+      const beerStandingsHtml = beerStandings.length ? `
+        <article class="beer-match-card rounded-2xl p-4 space-y-3 border border-bk-gold/30">
+          <div class="flex items-center justify-between text-xs gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-bk-gold/20 text-bk-goldLight font-display font-black text-[10px]">KBIL 12기 현재 순위표</span>
+            ${bkStandingsRow ? `<span class="text-[11px] font-bold text-emerald-400">블랙나이츠 ${bkStandingsRow.pos}위 (승점 ${bkStandingsRow.pts})</span>` : ''}
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-bk-graphite/70 text-[10px] text-slate-400 font-bold">
+                  <th class="py-2 px-1.5 text-center">#</th>
+                  <th class="py-2 px-1.5">팀</th>
+                  <th class="py-2 px-1.5 text-center">경기</th>
+                  <th class="py-2 px-1.5 text-center">승/패</th>
+                  <th class="py-2 px-1.5 text-center">득실</th>
+                  <th class="py-2 px-1.5 text-center text-bk-goldLight">승점</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/5">
+                ${beerStandings.map(r => `
+                  <tr class="${r.isBk ? 'bg-bk-gold/10 font-black text-bk-goldLight' : 'text-slate-300'}">
+                    <td class="py-2 px-1.5 text-center">${r.pos}</td>
+                    <td class="py-2 px-1.5 whitespace-nowrap">${r.team}</td>
+                    <td class="py-2 px-1.5 text-center">${r.gp}</td>
+                    <td class="py-2 px-1.5 text-center">${r.w}/${r.l}</td>
+                    <td class="py-2 px-1.5 text-center">${r.gd}</td>
+                    <td class="py-2 px-1.5 text-center font-black ${r.isBk ? 'text-emerald-400' : 'text-white'}">${r.pts}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      ` : '';
+
+      const beerMatchesHtml = beerCompleted.length
+        ? beerCompleted.map(m => {
+            const isBkHome = isBkTeamName(m.home);
+            const bkWin = isBkHome ? m.homeScore > m.awayScore : m.awayScore > m.homeScore;
+            const resText = bkWin ? '승' : '패';
+            const resCls = bkWin ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300';
+            return `
+              <article class="beer-match-card rounded-2xl p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-full bg-bk-gold/20 text-bk-goldLight font-display font-black text-[10px]">FINAL</span>
+                    <span class="font-bold text-slate-200">${m.date} · ${m.time}</span>
+                  </div>
+                  <span class="text-slate-400">📍 ${m.rink}</span>
+                </div>
+                <div class="flex items-center justify-between gap-3 py-1">
+                  <div class="flex-1 text-right">
+                    <p class="text-sm sm:text-base font-black ${isBkHome ? 'text-bk-goldLight' : 'text-white'}">${m.home}</p>
+                    <p class="text-[10px] font-display font-bold text-bk-gold/80">HOME</p>
+                  </div>
+                  <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black border border-bk-graphite shrink-0">
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-black ${resCls}">${resText}</span>
+                    <span class="text-lg font-display font-black text-bk-goldLight">${m.homeScore}</span>
+                    <span class="text-slate-500 font-bold">:</span>
+                    <span class="text-lg font-display font-black text-slate-300">${m.awayScore}</span>
+                  </div>
+                  <div class="flex-1 text-left">
+                    <p class="text-sm sm:text-base font-black ${!isBkHome ? 'text-bk-goldLight' : 'text-white'}">${m.away}</p>
+                    <p class="text-[10px] font-display font-bold text-sky-300/80">AWAY</p>
+                  </div>
+                </div>
+                ${m.youtubeUrl ? `
+                  <div class="pt-1 flex justify-center">
+                    <a href="${m.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-[11px] font-bold text-rose-300">
+                      ▶ YouTube 경기 영상 보기
+                    </a>
+                  </div>
+                ` : ''}
+                ${m.scorers && m.scorers.length ? `
+                  <div class="pt-3 border-t border-bk-graphite/70 space-y-1 text-xs">
+                    <p class="text-[11px] font-bold text-bk-gold">득점 · 어시스트 현황</p>
+                    ${m.scorers.map(s => `<p class="text-slate-200">${s}</p>`).join('')}
+                  </div>
+                ` : ''}
+              </article>
+            `;
+          }).join('')
+        : '<p class="text-xs text-slate-400 text-center py-6">종료된 경기 결과가 없습니다.</p>';
+
+      const doneListEl = document.getElementById('beerCompletedList');
+      if (doneListEl) {
+        doneListEl.innerHTML = beerStandingsHtml + beerMatchesHtml;
+      }
+    }
+
+    async function fetchBeerLeagueRealtime(isManual) {
+      const statusEl = document.getElementById('beerSyncStatus');
+      if (statusEl && isManual) statusEl.textContent = '실시간 데이터 동기화 중...';
+
+      for (const path of BEER_MATCHES_PATHS) {
+        try {
+          const res = await fetch(`${FIREBASE_DB_URL}/${path}`);
+          if (!res.ok) continue;
+          const raw = await res.json();
+          if (!raw) continue;
+          const list = Array.isArray(raw) ? raw.filter(Boolean) : Object.values(raw).filter(Boolean);
+          const bkList = list.filter(m => m && (isBkTeamName(m.home) || isBkTeamName(m.away)));
+          if (!bkList.length) continue;
+
+          // 전체 팀 경기 데이터로 비어리그 실시간 순위표 자동 계산
+          const teamStats = {};
+          const ensureTeam = (name) => {
+            const key = String(name || '').trim();
+            if (!key) return null;
+            if (!teamStats[key]) {
+              teamStats[key] = { team: key, gp: 0, w: 0, l: 0, d: 0, gf: 0, ga: 0, pts: 0, isBk: isBkTeamName(key) };
+            }
+            return teamStats[key];
+          };
+          list.forEach(m => {
+            const hasScore = m.homeScore !== undefined && m.homeScore !== '' && m.homeScore !== null &&
+                             m.awayScore !== undefined && m.awayScore !== '' && m.awayScore !== null;
+            const isFinal = String(m.status || '').toLowerCase() === 'final' || String(m.status || '').toLowerCase() === 'finished' || hasScore;
+            if (!isFinal || !hasScore) return;
+            const h = ensureTeam(m.home);
+            const a = ensureTeam(m.away);
+            if (!h || !a) return;
+            const hs = Number(m.homeScore);
+            const as = Number(m.awayScore);
+            h.gp += 1; a.gp += 1;
+            h.gf += hs; h.ga += as;
+            a.gf += as; a.ga += hs;
+            if (hs > as) { h.w += 1; a.l += 1; h.pts += 3; }
+            else if (hs < as) { a.w += 1; h.l += 1; a.pts += 3; }
+            else { h.d += 1; a.d += 1; h.pts += 1; a.pts += 1; }
+          });
+          beerStandings = Object.values(teamStats)
+            .sort((x, y) => (y.pts - x.pts) || ((y.gf - y.ga) - (x.gf - x.ga)) || (y.gf - x.gf))
+            .map((r, idx) => ({
+              pos: idx + 1,
+              team: r.team,
+              gp: r.gp,
+              w: r.w,
+              l: r.l,
+              gd: (r.gf - r.ga > 0 ? `+${r.gf - r.ga}` : `${r.gf - r.ga}`),
+              pts: r.pts,
+              isBk: r.isBk
+            }));
+
+          const nextUp = [];
+          const nextDone = [];
+
+          bkList.forEach(m => {
+            const hasScore = m.homeScore !== undefined && m.homeScore !== '' && m.homeScore !== null &&
+                             m.awayScore !== undefined && m.awayScore !== '' && m.awayScore !== null;
+            const isFinal = String(m.status || '').toLowerCase() === 'final' || String(m.status || '').toLowerCase() === 'finished' || hasScore;
+            const scorers = Array.isArray(m.goals)
+              ? m.goals.map(g => `${g.period || ''} ${g.time || ''} ${g.scorer || g.player || g.name || ''}`.trim())
+              : [];
+
+            if (isFinal && hasScore) {
+              nextDone.push({
+                date: m.date || '',
+                time: m.time || '',
+                rink: m.rink || '',
+                home: m.home || '',
+                away: m.away || '',
+                homeScore: Number(m.homeScore),
+                awayScore: Number(m.awayScore),
+                youtubeUrl: extractYoutubeUrl(m),
+                scorers
+              });
+            } else {
+              nextUp.push({
+                date: m.date || '',
+                time: m.time || '',
+                rink: m.rink || '',
+                home: m.home || '',
+                away: m.away || ''
+              });
+            }
+          });
+
+          nextUp.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+          nextDone.sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+
+          beerUpcoming = nextUp;
+          beerCompleted = nextDone;
+          renderBeerLeague();
+
+          if (statusEl) {
+            const now = new Date().toLocaleTimeString('ko-KR', { hour12: false });
+            statusEl.textContent = `Firebase 실시간 연동 완료 (${now})`;
+            statusEl.className = 'text-[11px] text-emerald-400 mt-0.5';
+          }
+          return;
+        } catch (err) {
+          // 다음 경로 시도
+        }
+      }
+
+      if (statusEl) {
+        statusEl.textContent = 'DB 경로를 찾지 못해 현재 저장된 데이터를 표시합니다.';
+        statusEl.className = 'text-[11px] text-amber-300/90 mt-0.5';
+      }
+      renderBeerLeague();
+    }
+
+    /* ==================== 2. KAIHL 데이터 ==================== */
+    const kaihlUpcoming = [];
+    // 2026-27 목동리그 Div A 공식 순위표 (icehockey.or.kr 기준)
+    const kaihlStandings = [
+      { pos: 1, team: '블랙나이츠', gp: 3, w: 3, l: 0, gd: '+6', pts: 9, isBk: true },
+      { pos: 2, team: '소울', gp: 5, w: 3, l: 2, gd: '+1', pts: 9 },
+      { pos: 3, team: '앤틀러스', gp: 3, w: 2, l: 1, gd: '+2', pts: 7 },
+      { pos: 4, team: '파파이즈', gp: 2, w: 1, l: 1, gd: '-1', pts: 3 },
+      { pos: 5, team: '조이플스 루키', gp: 1, w: 1, l: 0, gd: '+1', pts: 2 },
+      { pos: 6, team: '퀸즈', gp: 0, w: 0, l: 0, gd: '0', pts: 0 },
+      { pos: 7, team: '레푸스B', gp: 2, w: 0, l: 2, gd: '-2', pts: 0 },
+      { pos: 8, team: '플라이어스 라이징', gp: 2, w: 0, l: 2, gd: '-3', pts: 0 },
+      { pos: 9, team: '크랙', gp: 2, w: 0, l: 2, gd: '-4', pts: 0 }
+    ];
+    const kaihlCompleted = [
+      { date: '2026-12-13', time: '06:00', rink: '목동 지상', home: '블랙나이츠', away: '소울', homeScore: 2, awayScore: 1, mvp: '#34 민현기' },
+      { date: '2026-12-10', time: '24:00', rink: '목동 지하', home: '파파이즈', away: '블랙나이츠', homeScore: 3, awayScore: 5, mvp: '#29 문종찬' },
+      { date: '2026-11-04', time: '23:00', rink: '목동 지하', home: '블랙나이츠', away: '크랙', homeScore: 3, awayScore: 0, mvp: '#85 김종환' }
+    ];
+
+    function openKaihlLeagueView() {
+      hideAllViews();
+      document.getElementById('kaihlLeagueView').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      switchKaihlLeagueTab('results');
+      renderKaihlLeague();
+    }
+
+    function closeKaihlLeagueView() {
+      hideAllViews();
+    }
+
+    function switchKaihlLeagueTab(tab) {
+      ['schedule', 'results'].forEach(t => {
+        const btn = document.getElementById(`kaihlTabBtn-${t}`);
+        const panel = document.getElementById(`kaihlPanel-${t}`);
+        if (t === tab) {
+          btn.classList.add('active', 'font-black');
+          btn.classList.remove('text-slate-300', 'font-bold');
+          panel.classList.remove('hidden');
+        } else {
+          btn.classList.remove('active', 'font-black');
+          btn.classList.add('text-slate-300', 'font-bold');
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function renderKaihlLeague() {
+      document.getElementById('kaihlUpcomingCount').textContent = kaihlUpcoming.length;
+      document.getElementById('kaihlCompletedCount').textContent = kaihlCompleted.length;
+
+      document.getElementById('kaihlUpcomingList').innerHTML = kaihlUpcoming.length
+        ? ''
+        : '<p class="text-xs text-slate-400 text-center py-6">현재 발표된 예정 경기가 없습니다.</p>';
+
+      const kaihlStandingsHtml = `
+        <article class="beer-match-card rounded-2xl p-4 space-y-3 border border-bk-gold/30">
+          <div class="flex items-center justify-between text-xs gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-bk-gold/20 text-bk-goldLight font-display font-black text-[10px]">2026-27 목동리그 DIV A 순위표</span>
+            <span class="text-[11px] font-bold text-emerald-400">블랙나이츠 1위 (승점 9)</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-bk-graphite/70 text-[10px] text-slate-400 font-bold">
+                  <th class="py-2 px-1.5 text-center">#</th>
+                  <th class="py-2 px-1.5">팀</th>
+                  <th class="py-2 px-1.5 text-center">경기</th>
+                  <th class="py-2 px-1.5 text-center">승/패</th>
+                  <th class="py-2 px-1.5 text-center">득실</th>
+                  <th class="py-2 px-1.5 text-center text-bk-goldLight">승점</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/5">
+                ${kaihlStandings.map(r => `
+                  <tr class="${r.isBk ? 'bg-bk-gold/10 font-black text-bk-goldLight' : 'text-slate-300'}">
+                    <td class="py-2 px-1.5 text-center">${r.pos}</td>
+                    <td class="py-2 px-1.5 whitespace-nowrap">${r.team}</td>
+                    <td class="py-2 px-1.5 text-center">${r.gp}</td>
+                    <td class="py-2 px-1.5 text-center">${r.w}/${r.l}</td>
+                    <td class="py-2 px-1.5 text-center">${r.gd}</td>
+                    <td class="py-2 px-1.5 text-center font-black ${r.isBk ? 'text-emerald-400' : 'text-white'}">${r.pts}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      `;
+
+      const kaihlMatchesHtml = kaihlCompleted.map(m => {
+        const isBkHome = isBkTeamName(m.home);
+        const bkWin = isBkHome ? m.homeScore > m.awayScore : m.awayScore > m.homeScore;
+        return `
+          <article class="beer-match-card rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-bk-gold/20 text-bk-goldLight font-display font-black text-[10px]">FINAL</span>
+                <span class="font-bold text-slate-200">${m.date} · ${m.time}</span>
+              </div>
+              <span class="text-slate-400">📍 ${m.rink}</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 py-1">
+              <div class="flex-1 text-right">
+                <p class="text-sm sm:text-base font-black ${isBkHome ? 'text-bk-goldLight' : 'text-white'}">${m.home}</p>
+                <p class="text-[10px] font-display font-bold text-bk-gold/80">HOME</p>
+              </div>
+              <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black border border-bk-graphite shrink-0">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-black ${bkWin ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${bkWin ? '승' : '패'}</span>
+                <span class="text-lg font-display font-black text-bk-goldLight">${m.homeScore}</span>
+                <span class="text-slate-500 font-bold">:</span>
+                <span class="text-lg font-display font-black text-slate-300">${m.awayScore}</span>
+              </div>
+              <div class="flex-1 text-left">
+                <p class="text-sm sm:text-base font-black ${!isBkHome ? 'text-bk-goldLight' : 'text-white'}">${m.away}</p>
+                <p class="text-[10px] font-display font-bold text-sky-300/80">AWAY</p>
+              </div>
+            </div>
+            ${m.mvp ? `<p class="text-[11px] font-bold text-bk-gold text-center pt-2 border-t border-bk-graphite/60">🏆 경기 MVP: ${m.mvp}</p>` : ''}
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('kaihlCompletedList').innerHTML = kaihlStandingsHtml + kaihlMatchesHtml;
+    }
+
+    /* ==================== 3. KAHL 데이터 ==================== */
+    const kahlUpcoming = [
+      { date: '2026-12-17', time: '23:00', rink: '2026 플레이오프 DIV 8N', home: '에픽원', away: '블랙나이츠' }
+    ];
+    // 2026 정규리그 DIV 8N 공식 순위표 (kahl.kr 기준 · 12/3 에픽원 승리 반영)
+    const kahlStandings = [
+      { pos: 1, team: '터뷸런스 B', gp: 12, w: 11, l: 1, ow: 0, ol: 0, pts: 33, gf: 59, ga: 17, gd: '+42' },
+      { pos: 2, team: '에픽원', gp: 12, w: 7, l: 3, ow: 2, ol: 0, pts: 25, gf: 41, ga: 26, gd: '+15' },
+      { pos: 3, team: '블랙나이츠', gp: 12, w: 6, l: 3, ow: 2, ol: 1, pts: 23, gf: 33, ga: 22, gd: '+11', isBk: true },
+      { pos: 4, team: '블랙머신 D', gp: 12, w: 4, l: 4, ow: 2, ol: 2, pts: 18, gf: 34, ga: 36, gd: '-2' },
+      { pos: 5, team: '웨어울브즈 B', gp: 12, w: 3, l: 6, ow: 1, ol: 2, pts: 13, gf: 26, ga: 41, gd: '-15' },
+      { pos: 6, team: '타이탄스 Y', gp: 12, w: 2, l: 9, ow: 0, ol: 1, pts: 7, gf: 23, ga: 55, gd: '-32' },
+      { pos: 7, team: '레인저스 블루', gp: 12, w: 0, l: 7, ow: 2, ol: 3, pts: 7, gf: 23, ga: 42, gd: '-19' }
+    ];
+    // kahl.kr DIV 8N 공식 크로스 테이블 기준 실제 12경기 결과
+    const kahlCompleted = [
+      { venue: '홈', home: '블랙나이츠', away: '레인저스 블루', homeScore: 3, awayScore: 4 },
+      { venue: '홈', home: '블랙나이츠', away: '블랙머신 D', homeScore: 4, awayScore: 1 },
+      { venue: '홈', home: '블랙나이츠', away: '에픽원', homeScore: 3, awayScore: 0 },
+      { venue: '홈', home: '블랙나이츠', away: '웨어울브즈 B', homeScore: 3, awayScore: 0 },
+      { venue: '홈', home: '블랙나이츠', away: '타이탄스 Y', homeScore: 5, awayScore: 0 },
+      { venue: '홈', home: '블랙나이츠', away: '터뷸런스 B', homeScore: 0, awayScore: 4 },
+      { venue: '원정', home: '레인저스 블루', away: '블랙나이츠', homeScore: 2, awayScore: 3 },
+      { venue: '원정', home: '블랙머신 D', away: '블랙나이츠', homeScore: 1, awayScore: 2 },
+      { venue: '원정', home: '에픽원', away: '블랙나이츠', homeScore: 5, awayScore: 1 },
+      { venue: '원정', home: '웨어울브즈 B', away: '블랙나이츠', homeScore: 1, awayScore: 2 },
+      { venue: '원정', home: '타이탄스 Y', away: '블랙나이츠', homeScore: 1, awayScore: 5 },
+      { venue: '원정', home: '터뷸런스 B', away: '블랙나이츠', homeScore: 4, awayScore: 0 }
+    ];
+
+    function enterLeagueHub() {
+      const splash = document.getElementById('introSplash');
+      if (splash) splash.classList.add('intro-hidden');
+    }
+
+    function openKahlLeagueView() {
+      hideAllViews();
+      document.getElementById('kahlLeagueView').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      switchKahlLeagueTab('schedule');
+      renderKahlLeague();
+    }
+
+    function closeKahlLeagueView() {
+      hideAllViews();
+    }
+
+    function switchKahlLeagueTab(tab) {
+      ['schedule', 'results'].forEach(t => {
+        const btn = document.getElementById(`kahlTabBtn-${t}`);
+        const panel = document.getElementById(`kahlPanel-${t}`);
+        if (t === tab) {
+          btn.classList.add('active', 'font-black');
+          btn.classList.remove('text-slate-300', 'font-bold');
+          panel.classList.remove('hidden');
+        } else {
+          btn.classList.remove('active', 'font-black');
+          btn.classList.add('text-slate-300', 'font-bold');
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function renderKahlLeague() {
+      document.getElementById('kahlUpcomingCount').textContent = kahlUpcoming.length;
+      document.getElementById('kahlCompletedCount').textContent = kahlCompleted.length;
+
+      document.getElementById('kahlUpcomingList').innerHTML = kahlUpcoming.length
+        ? kahlUpcoming.map(m => {
+            const isBkHome = isBkTeamName(m.home);
+            const dDay = calcDDay(m.date);
+            return `
+              <article class="beer-match-card rounded-2xl p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-display font-black text-[10px]">UPCOMING</span>
+                    <span class="font-bold text-slate-200">${m.date} · ${m.time}</span>
+                    ${dDay ? `<span class="font-display font-black text-bk-gold">${dDay}</span>` : ''}
+                  </div>
+                  <span class="text-slate-400">📍 ${m.rink}</span>
+                </div>
+                <div class="flex items-center justify-between gap-3 pt-1">
+                  <div class="flex-1 text-right">
+                    <p class="text-sm sm:text-base font-black ${isBkHome ? 'text-bk-goldLight' : 'text-white'}">${m.home}</p>
+                    <p class="text-[10px] font-display font-bold text-bk-gold/80">HOME</p>
+                  </div>
+                  <span class="text-xs sm:text-sm font-display font-black text-sky-400 px-2">VS</span>
+                  <div class="flex-1 text-left">
+                    <p class="text-sm sm:text-base font-black ${!isBkHome ? 'text-bk-goldLight' : 'text-white'}">${m.away}</p>
+                    <p class="text-[10px] font-display font-bold text-sky-300/80">AWAY</p>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')
+        : '<p class="text-xs text-slate-400 text-center py-6">예정된 경기가 없습니다.</p>';
+
+      const standingsHtml = `
+        <article class="beer-match-card rounded-2xl p-4 space-y-3 border border-bk-gold/30">
+          <div class="flex items-center justify-between text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-bk-gold/20 text-bk-goldLight font-display font-black text-[10px]">2026 정규리그 DIV 8N 순위표</span>
+            <span class="text-[11px] font-bold text-emerald-400">블랙나이츠 3위 (승점 23)</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-bk-graphite/70 text-[10px] text-slate-400 font-bold">
+                  <th class="py-2 px-1.5 text-center">#</th>
+                  <th class="py-2 px-1.5">팀</th>
+                  <th class="py-2 px-1.5 text-center">경기</th>
+                  <th class="py-2 px-1.5 text-center">승/패</th>
+                  <th class="py-2 px-1.5 text-center">OW/OL</th>
+                  <th class="py-2 px-1.5 text-center">득실</th>
+                  <th class="py-2 px-1.5 text-center text-bk-goldLight">승점</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/5">
+                ${kahlStandings.map(r => `
+                  <tr class="${r.isBk ? 'bg-bk-gold/10 font-black text-bk-goldLight' : 'text-slate-300'}">
+                    <td class="py-2 px-1.5 text-center">${r.pos}</td>
+                    <td class="py-2 px-1.5 whitespace-nowrap">${r.team}</td>
+                    <td class="py-2 px-1.5 text-center">${r.gp}</td>
+                    <td class="py-2 px-1.5 text-center">${r.w}/${r.l}</td>
+                    <td class="py-2 px-1.5 text-center">${r.ow}/${r.ol}</td>
+                    <td class="py-2 px-1.5 text-center">${r.gd}</td>
+                    <td class="py-2 px-1.5 text-center font-black ${r.isBk ? 'text-emerald-400' : 'text-white'}">${r.pts}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      `;
+
+      const matchesHtml = kahlCompleted.map(m => {
+        const isBkHome = isBkTeamName(m.home);
+        const bkWin = isBkHome ? m.homeScore > m.awayScore : m.awayScore > m.homeScore;
+        return `
+          <article class="beer-match-card rounded-2xl p-3.5 sm:p-4 space-y-2.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="px-2 py-0.5 rounded-full bg-bk-gold/15 text-bk-goldLight font-bold">${m.venue}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-black ${bkWin ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${bkWin ? '승' : '패'}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex-1 text-right">
+                <p class="text-xs sm:text-sm font-black ${isBkHome ? 'text-bk-goldLight' : 'text-white'}">${m.home}</p>
+              </div>
+              <div class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-black border border-bk-graphite shrink-0">
+                <span class="text-base font-display font-black text-bk-goldLight">${m.homeScore}</span>
+                <span class="text-slate-500 font-bold">:</span>
+                <span class="text-base font-display font-black text-slate-300">${m.awayScore}</span>
+              </div>
+              <div class="flex-1 text-left">
+                <p class="text-xs sm:text-sm font-black ${!isBkHome ? 'text-bk-goldLight' : 'text-white'}">${m.away}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('kahlCompletedList').innerHTML = standingsHtml + matchesHtml;
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') hideAllViews();
     });
   </script>
 </body>
